@@ -256,7 +256,7 @@ a {
   margin-top: calc(var(--safe-t) + 23%);
   width: 78%;
   max-width: 340px;
-  padding: 20px 18px 16px;
+  padding: 28px 24px 18px;
   text-align: center;
   color: var(--ink);
   background: var(--glass);
@@ -901,8 +901,9 @@ a {
 .under .dd {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
-  font-size: 86px;
-  line-height: .94;
+  font-size: 84px;
+  line-height: 1.04;
+  margin: 2px 0 6px;
   color: var(--ink);
 }
 
