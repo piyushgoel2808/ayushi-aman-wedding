@@ -63,11 +63,12 @@ window.INVITE_CONFIG = {
   },
 
   // Background music
-  // Drop your licensed MP3/M4A file at assets/music.mp3 and it will play automatically
-  // after the wax seal is tapped. If missing, a gentle zero-license Web Audio ambient
-  // tanpura & soft chime pad plays instead.
+  // By default (src: ""), a gentle zero-license Web Audio ambient tanpura & soft
+  // harmonic chime pad plays after the wax seal is tapped — zero 404s and zero
+  // copyright risk. To use your own licensed track, drop it at assets/music.mp3
+  // and change src below to "assets/music.mp3".
   music: {
-    src: "assets/music.mp3",
+    src: "",
     volume: 0.38,
     useAmbientFallback: true
   },

@@ -56,7 +56,7 @@
     clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       toastEl.classList.remove("is-visible");
-    }, 2800);
+    }, 2200);
   }
 
   // =========================================================================
@@ -823,6 +823,14 @@
     if (wishesNote) {
       wishesNote.textContent = "Your message is sent privately to the family by email via Web3Forms.";
     }
+  }
+
+  if (wishMessage && wishError) {
+    wishMessage.addEventListener("input", () => {
+      if (!wishError.hidden && wishMessage.value.trim().length > 0) {
+        wishError.hidden = true;
+      }
+    });
   }
 
   if (wishesForm) {

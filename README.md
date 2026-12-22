@@ -43,8 +43,9 @@ Most updates live in **`config.js`** and **`index.html`**:
    - To switch to the sage/emerald engagement look by default, change `theme: "wine"` to `theme: "emerald"` in `config.js` (or change `data-theme="wine"` to `data-theme="emerald"` on `<html>` in `index.html`).
    - Guests can also preview both looks from the discreet toggle in the footer.
 6. **Background Music**
-   - Drop your licensed MP3/M4A file at **`assets/music.mp3`**. It starts automatically only after a guest taps the wax seal (so mobile browser autoplay rules are respected).
-   - If `assets/music.mp3` is not present, a gentle, zero-license Web Audio ambient drone & harmonic chime plays instead (or set `useAmbientFallback: false` in `config.js` to stay silent until you upload an MP3).
+   - By default (`music.src: ""` in `config.js`), a gentle, zero-license Web Audio ambient tanpura & harmonic chime plays after a guest taps the wax seal (no 404 requests, zero copyright risk).
+   - To use your own licensed track, drop it at **`assets/music.mp3`** and set `src: "assets/music.mp3"` in `config.js`. It starts automatically only after a guest taps the wax seal (so mobile browser autoplay rules are respected).
+   - Set `useAmbientFallback: false` in `config.js` to stay silent until you upload an MP3.
    - Music preference is remembered in the guest's browser via `localStorage`.
 7. **Adding Couple Photos (Optional)**
    - Export photos as WebP/AVIF (target width `<= 1200px`, `< 250 KB` each), place them in `assets/`, and add `<img loading="lazy" decoding="async" alt="…" />` inside the Hero or Families section.

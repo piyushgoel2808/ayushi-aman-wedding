@@ -107,6 +107,10 @@ body.is-locked {
   height: 100dvh;
 }
 
+body.is-locked:not(.is-opened) .page {
+  visibility: hidden;
+}
+
 h1, h2, h3, p, ul, figure {
   margin: 0;
 }
@@ -307,9 +311,9 @@ img, svg {
 /* Left & right velvet curtains */
 .curtain {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.6%;
+  top: -4px;
+  bottom: -4px;
+  width: 50.8%;
   background: linear-gradient(180deg, var(--bg-radial) 0%, var(--bg-curtain-a) 38%, var(--bg-curtain-b) 100%);
   will-change: transform;
   transition: transform 1.25s var(--ease-curtain);
@@ -1219,8 +1223,8 @@ body.is-opened .scroll-cue {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-left: 58px;
-  padding-right: 16px;
+  padding-left: 78px;
+  padding-right: 18px;
   background: linear-gradient(105deg, var(--bg-curtain-a) 0%, var(--bg-radial) 52%, var(--bg-curtain-a) 100%);
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
@@ -1244,12 +1248,13 @@ body.is-opened .scroll-cue {
 .swipe-track__prompt {
   position: relative;
   z-index: 1;
-  font-size: 0.78rem;
+  font-size: clamp(0.66rem, 2.9vw, 0.78rem);
   font-weight: 400;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-soft);
   text-align: center;
+  white-space: nowrap;
 }
 
 .swipe-track__handle {
@@ -1833,23 +1838,23 @@ body.is-opened .scroll-cue {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--dock-offset-bottom) + 72px);
+  top: max(16px, env(safe-area-inset-top));
   z-index: 120;
-  padding: 11px 20px;
+  padding: 10px 18px;
   border-radius: var(--radius-pill);
   background: var(--glass-bg-strong);
   border: 1px solid var(--gold);
   color: var(--ivory);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   letter-spacing: 0.04em;
   box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   opacity: 0;
-  transform: translate3d(-50%, 14px, 0);
+  transform: translate3d(-50%, -14px, 0);
   pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.32s var(--ease-out-silk);
-  max-width: calc(100vw - 32px);
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out-silk);
+  max-width: calc(100vw - 116px);
   text-align: center;
 }
 
@@ -1860,7 +1865,8 @@ body.is-opened .scroll-cue {
 
 @media (min-width: 900px) {
   .toast {
-    bottom: 28px;
+    top: 84px;
+    max-width: 420px;
   }
 }
 
