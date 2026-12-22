@@ -42,9 +42,31 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
+  <!-- Luxury Living Ambient Backdrop (inspired by Ayushi & Aman's Ring Ceremony card) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-wine"></div>
+    <div class="orb orb-rose"></div>
+    <div class="orb orb-champagne"></div>
+    <div class="orb orb-gold"></div>
+    <div class="ambient-emboss"></div>
+    <div class="ambient-veil"></div>
+    <div class="bokeh-field">
+      <span class="bokeh-dot b1"></span>
+      <span class="bokeh-dot b2"></span>
+      <span class="bokeh-dot b3"></span>
+      <span class="bokeh-dot b4"></span>
+      <span class="bokeh-dot b5"></span>
+      <span class="bokeh-dot b6"></span>
+      <span class="bokeh-dot b7"></span>
+      <span class="bokeh-dot b8"></span>
+      <span class="bokeh-dot b9"></span>
+      <span class="bokeh-dot b10"></span>
+    </div>
+    <div class="ambient-grain"></div>
+  </div>
   <!-- Reusable SVG defs & symbols (defined once) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -324,11 +346,6 @@
 
         <div class="closing-actions rv">
           <button type="button" class="top-link" id="backTopBtn">↑ Back to top</button>
-          <div class="theme-pills" role="group" aria-label="Choose theme">
-            <button type="button" data-theme-set="rani" aria-pressed="true"><i class="sw-rani"></i>Rani</button>
-            <button type="button" data-theme-set="emerald" aria-pressed="false"><i class="sw-emerald"></i>Panna</button>
-            <button type="button" data-theme-set="ivory" aria-pressed="false"><i class="sw-ivory"></i>Ivory</button>
-          </div>
         </div>
       </footer>
     </main>
@@ -370,7 +387,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="config.js?v=6" defer></script>
-  <script src="script.js?v=6" defer></script>
+  <script src="config.js?v=7" defer></script>
+  <script src="script.js?v=7" defer></script>
 </body>
 </html>

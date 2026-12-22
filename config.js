@@ -1,12 +1,8 @@
 /**
  * Central configuration for Ayushi & Aman's Wedding Invitation.
- * Edit values here to update countdown, calendar, venue, contacts, or theme.
+ * Edit values here to update countdown, calendar, venue, or media.
  */
 window.INVITE_CONFIG = {
-  // Default theme: "rani" (deep maroon & rani pink doors),
-  // "emerald" (Panna green doors), or "ivory" (Ivory doors).
-  theme: "rani",
-
   // Countdown target: 27 Jan 2027, 8:00 PM IST (+05:30)
   eventStartISO: "2027-01-27T20:00:00+05:30",
   // Calendar end time (includes 5:00 AM Vidaai on the morning of 28 Jan 2027 IST)

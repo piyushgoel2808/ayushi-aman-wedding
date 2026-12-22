@@ -22,26 +22,9 @@
   const progressBar = $("#progressBar");
 
   // ------------------------------------------------------------------
-  // 1. THEME SWITCH (rani | emerald | ivory)
+  // 1. STATIC THEME LOCK (deep wine & antique gold)
   // ------------------------------------------------------------------
-  const THEME_COLORS = { rani: "#3b0a1d", emerald: "#0b2e22", ivory: "#3b0b17" };
-  const themeBtns = $$("[data-theme-set]");
-  const metaTheme = $("#metaThemeColor");
-
-  function setTheme(name, save = false) {
-    const t = ["rani", "emerald", "ivory"].includes(name) ? name : "rani";
-    document.documentElement.setAttribute("data-theme", t);
-    if (metaTheme) metaTheme.setAttribute("content", THEME_COLORS[t]);
-    themeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === t)));
-    if (save) {
-      try { localStorage.setItem("aa-theme", t); } catch (_) {}
-    }
-  }
-
-  let savedTheme = null;
-  try { savedTheme = localStorage.getItem("aa-theme"); } catch (_) {}
-  setTheme(savedTheme || CFG.theme || "rani", false);
-  themeBtns.forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet, true)));
+  document.documentElement.setAttribute("data-theme", "rani");
 
   // ------------------------------------------------------------------
   // 2. SCALLOP DIVIDERS & DIYA LAMPS

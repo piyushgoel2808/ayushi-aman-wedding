@@ -21,30 +21,6 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
 
-[data-theme="emerald"] {
-  --deep: #0b2e22;
-  --deep2: #13543c;
-  --primary: #0f6a43;
-  --accent: #e9a23b;
-  --paper: #fbf6ea;
-  --card: #fdf9f0;
-  --ink: #10291f;
-  --muted: #4b6257;
-  --doors: url(assets/doors_emerald.webp);
-}
-
-[data-theme="ivory"] {
-  --deep: #3b0b17;
-  --deep2: #6a1a2c;
-  --primary: #7a1530;
-  --accent: #c9973b;
-  --paper: #fffdf7;
-  --card: #fffaf1;
-  --ink: #3b0b17;
-  --muted: #6e4e54;
-  --doors: url(assets/doors_ivory.webp);
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -65,13 +41,145 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Full-bleed blurred door backdrop on desktop */
-body::before {
-  content: "";
+/* Luxury living ambient backdrop (inspired by Ayushi & Aman's Ring Ceremony card) */
+.ambient-canvas {
   position: fixed;
-  inset: -60px;
-  background: var(--doors) center/cover;
-  filter: blur(30px) brightness(.38) saturate(1.1);
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 88% 70% at 14% 10%, rgba(122, 26, 62, .72), transparent 62%),
+    radial-gradient(ellipse 80% 62% at 88% 18%, rgba(182, 134, 82, .26), transparent 60%),
+    radial-gradient(ellipse 84% 66% at 50% 94%, rgba(92, 18, 46, .76), transparent 64%),
+    radial-gradient(ellipse 56% 48% at 48% 48%, rgba(214, 178, 122, .12), transparent 68%),
+    #1b050d;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.orb-wine {
+  width: min(74vw, 660px);
+  height: min(74vw, 660px);
+  top: -18%;
+  left: -14%;
+  background: radial-gradient(circle, rgba(138, 28, 70, .62) 0%, rgba(92, 16, 44, .26) 46%, transparent 72%);
+  animation: driftA 16s ease-in-out infinite alternate;
+}
+
+.orb-rose {
+  width: min(68vw, 620px);
+  height: min(68vw, 620px);
+  top: 6%;
+  right: -16%;
+  background: radial-gradient(circle, rgba(196, 126, 138, .28) 0%, rgba(138, 66, 86, .14) 48%, transparent 72%);
+  animation: driftB 19s ease-in-out infinite alternate;
+}
+
+.orb-champagne {
+  width: min(66vw, 580px);
+  height: min(66vw, 580px);
+  bottom: -18%;
+  left: 6%;
+  background: radial-gradient(circle, rgba(212, 176, 118, .22) 0%, rgba(164, 122, 68, .08) 50%, transparent 72%);
+  animation: driftC 18s ease-in-out infinite alternate;
+}
+
+.orb-gold {
+  width: min(50vw, 440px);
+  height: min(50vw, 440px);
+  top: 38%;
+  left: 34%;
+  background: radial-gradient(circle, rgba(232, 198, 138, .16) 0%, transparent 70%);
+  animation: driftD 21s ease-in-out infinite alternate;
+}
+
+.ambient-emboss {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/embossed-floral.webp");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+  mix-blend-mode: soft-light;
+  opacity: .34;
+}
+
+.ambient-veil {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(246, 227, 161, .06) 48%,
+    rgba(255, 240, 224, .04) 54%,
+    transparent 68%
+  );
+  transform: translate3d(-22%, 0, 0) rotate(-6deg);
+  animation: veilSweep 17s ease-in-out infinite alternate;
+}
+
+@keyframes veilSweep {
+  from { transform: translate3d(-20%, -4%, 0) rotate(-8deg); }
+  to { transform: translate3d(20%, 4%, 0) rotate(-4deg); }
+}
+
+@keyframes driftA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(16vw, 8vh, 0) scale(1.08); }
+}
+@keyframes driftB {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-12vw, 18vh, 0) scale(1.1); }
+}
+@keyframes driftC {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(18vw, -10vh, 0) scale(1.06); }
+}
+@keyframes driftD {
+  from { transform: translate3d(-10%, -8%, 0) scale(.95); }
+  to { transform: translate3d(14%, 6%, 0) scale(1.1); }
+}
+
+.bokeh-field {
+  position: absolute;
+  inset: -4% 0;
+}
+
+.bokeh-dot {
+  position: absolute;
+  border-radius: 50%;
+  animation: bokehFloat 12s ease-in-out infinite alternate;
+}
+
+.b1  { width: 42px; height: 42px; top: 14%; left: 10%; background: radial-gradient(circle, rgba(255,244,214,.32), rgba(217,181,108,.12) 55%, transparent 74%); animation-duration: 14s; }
+.b2  { width: 64px; height: 64px; top: 24%; left: 82%; background: radial-gradient(circle, rgba(255,236,204,.24), rgba(208,164,120,.1) 55%, transparent 75%); animation-duration: 17s; animation-delay: -4s; }
+.b3  { width: 18px; height: 18px; top: 56%; left: 16%; background: radial-gradient(circle, rgba(255,248,226,.42), rgba(217,181,108,.14) 55%, transparent 74%); animation-duration: 11s; animation-delay: -6s; }
+.b4  { width: 32px; height: 32px; top: 68%; left: 86%; background: radial-gradient(circle, rgba(255,240,218,.32), rgba(198,136,148,.12) 56%, transparent 74%); animation-duration: 15s; animation-delay: -2s; }
+.b5  { width: 22px; height: 22px; top: 40%; left: 22%; background: radial-gradient(circle, rgba(255,245,220,.28), rgba(217,181,108,.1) 58%, transparent 74%); animation-duration: 13s; animation-delay: -7s; }
+.b6  { width: 52px; height: 52px; top: 82%; left: 24%; background: radial-gradient(circle, rgba(255,236,206,.22), rgba(188,128,118,.1) 56%, transparent 75%); animation-duration: 19s; animation-delay: -9s; }
+.b7  { width: 14px; height: 14px; top: 12%; left: 70%; background: radial-gradient(circle, rgba(255,248,228,.45), rgba(217,181,108,.16) 55%, transparent 74%); animation-duration: 9.5s; animation-delay: -3s; }
+.b8  { width: 28px; height: 28px; top: 32%; left: 90%; background: radial-gradient(circle, rgba(255,242,216,.28), rgba(208,162,138,.12) 56%, transparent 75%); animation-duration: 15.5s; animation-delay: -8s; }
+.b9  { width: 16px; height: 16px; top: 76%; left: 74%; background: radial-gradient(circle, rgba(255,248,228,.38), rgba(217,181,108,.14) 56%, transparent 74%); animation-duration: 12s; animation-delay: -5s; }
+.b10 { width: 40px; height: 40px; top: 86%; left: 10%; background: radial-gradient(circle, rgba(255,240,214,.24), rgba(208,164,120,.1) 56%, transparent 75%); animation-duration: 16s; animation-delay: -11s; }
+
+@keyframes bokehFloat {
+  0% { transform: translate3d(0, 12px, 0) scale(.92); opacity: .45; }
+  50% { opacity: .9; }
+  100% { transform: translate3d(20px, -36px, 0) scale(1.16); opacity: .5; }
+}
+
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .035;
+  background-image: radial-gradient(rgba(255, 240, 220, .8) .55px, transparent .55px);
+  background-size: 14px 14px;
 }
 
 button {
@@ -558,9 +666,12 @@ a {
 .jaali {
   position: absolute;
   inset: 0;
-  opacity: .07;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%23f6e3a1' stroke-width='1.1'%3E%3Cpath d='M26 4c7 7 7 15 0 22-7-7-7-15 0-22zM26 26c7 7 7 15 0 22-7-7-7-15 0-22zM4 26c7-7 15-7 22 0-7 7-15 7-22 0zM26 26c7-7 15-7 22 0-7 7-15 7-22 0z'/%3E%3Ccircle cx='26' cy='26' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("assets/embossed-floral.webp");
+  background-repeat: repeat;
+  background-size: 280px 280px;
+  mix-blend-mode: soft-light;
+  opacity: .34;
 }
 
 .emblem {
@@ -628,12 +739,32 @@ a {
   margin: 0 0 -1px;
 }
 
-/* Paper sections */
+/* Paper sections with subtle blind-embossed cotton stationery texture */
 .sec {
   position: relative;
   padding: 46px 22px 48px;
   text-align: center;
-  background: var(--paper);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, .55), transparent 70%),
+    var(--paper);
+  overflow: hidden;
+}
+
+.sec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/embossed-floral.webp");
+  background-repeat: repeat;
+  background-size: 300px 300px;
+  mix-blend-mode: soft-light;
+  opacity: .42;
+  pointer-events: none;
+}
+
+.sec > * {
+  position: relative;
+  z-index: 1;
 }
 
 .kicker {
@@ -873,6 +1004,10 @@ a {
 }
 
 /* ---------- 5. PROGRAMME TIMELINE (DARK + DIYAS) ---------- */
+.sec.dsec::before {
+  display: none;
+}
+
 .dsec {
   background: radial-gradient(90% 55% at 50% 50%, var(--deep2), var(--deep));
   color: #f3dfc0;
@@ -1186,12 +1321,11 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
 }
 
 .top-link {
   min-height: 44px;
-  padding: 0 20px;
+  padding: 0 22px;
   border-radius: 999px;
   border: 1px solid rgba(246, 227, 161, .35);
   color: #fbe8c2;
@@ -1200,43 +1334,6 @@ a {
   letter-spacing: .16em;
   text-transform: uppercase;
 }
-
-.theme-pills {
-  display: inline-flex;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(246, 227, 161, .2);
-}
-
-.theme-pills button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: rgba(251, 232, 194, .78);
-}
-
-.theme-pills button[aria-pressed="true"] {
-  background: rgba(246, 227, 161, .2);
-  color: #fff6dc;
-}
-
-.theme-pills i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .5);
-}
-
-.sw-rani { background: #b3155c; }
-.sw-emerald { background: #0f6a43; }
-.sw-ivory { background: #fffdf7; }
 
 /* ---------- FLOATING GLASS DOCK (5 clean anchors) ---------- */
 .dock {
@@ -1367,4 +1464,5 @@ a {
   .count { opacity: 1; transform: none; }
   .reveal .cur { display: none; }
   #petals { display: none; }
+  .orb, .ambient-veil, .bokeh-dot { animation: none !important; }
 }
