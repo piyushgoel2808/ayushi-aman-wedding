@@ -1,11 +1,12 @@
 /**
  * Central configuration for Ayushi & Aman's Wedding Invitation.
  * Edit values here to update the countdown, calendar, venue, contacts,
- * theme, music file, or Wishes submission mode across the whole site.
+ * theme ("rani" | "emerald" | "ivory"), or Wishes submission mode.
  */
 window.INVITE_CONFIG = {
-  // Theme switch: "wine" (default deep maroon/wine) or "emerald" (sage/emerald)
-  theme: "wine",
+  // Default theme: "rani" (default deep maroon & rani pink doors),
+  // "emerald" (Panna green doors), or "ivory" (Ivory doors).
+  theme: "rani",
 
   // Couple & display details
   coupleShort: "Ayushi & Aman",
@@ -20,7 +21,7 @@ window.INVITE_CONFIG = {
   // Calendar end time (includes 5:00 AM Vidaai on the morning of 28 Jan 2027 IST)
   eventEndISO: "2027-01-28T05:30:00+05:30",
 
-  // Venue (verified address; confirm exact pin entrance before sharing widely)
+  // Venue
   venue: {
     name: "Seven Seas Hotel",
     addressLine: "12, Mangalam Place, Sector 3, Rohini, New Delhi – 110085",
@@ -29,9 +30,6 @@ window.INVITE_CONFIG = {
     longitude: 77.11491,
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=Seven+Seas+Hotel,+12+Mangalam+Place,+Sector+3,+Rohini,+New+Delhi+110085",
-    mapsSearchUrl:
-      "https://www.google.com/maps/search/?api=1&query=Seven+Seas+Hotel,+12+Mangalam+Place,+Sector+3,+Rohini,+New+Delhi+110085",
-    // Legacy no-key embed iframe. Replace with an official Maps Embed API URL if you add a key.
     embedUrl:
       "https://maps.google.com/maps?q=Seven%20Seas%20Hotel%2C%2012%20Mangalam%20Place%2C%20Sector%203%2C%20Rohini%2C%20New%20Delhi%20110085&t=&z=15&ie=UTF8&iwloc=&output=embed"
   },
@@ -53,8 +51,8 @@ window.INVITE_CONFIG = {
   ],
 
   // Wishes & Blessings submission
-  // Default "whatsapp": opens a prefilled WhatsApp message to Amit Garg (zero backend, zero API keys).
-  // Optional "web3forms": set mode to "web3forms" and paste your free Web3Forms access key below.
+  // Default "whatsapp": opens a prefilled WhatsApp message to Amit Garg (zero backend).
+  // Optional "web3forms": set mode to "web3forms" and add your free access key below.
   wishes: {
     mode: "whatsapp",
     recipientName: "Amit Garg",
@@ -62,18 +60,19 @@ window.INVITE_CONFIG = {
     web3formsAccessKey: ""
   },
 
-  // Background music
-  // By default (src: ""), a gentle zero-license Web Audio ambient tanpura & soft
-  // harmonic chime pad plays after the wax seal is tapped — zero 404s and zero
-  // copyright risk. To use your own licensed track, drop it at assets/music.mp3
-  // and change src below to "assets/music.mp3".
-  music: {
-    src: "",
-    volume: 0.38,
-    useAmbientFallback: true
+  // Media assets (copied from reference template; swap any file in assets/ with your own)
+  media: {
+    film: "assets/film.mp4",
+    filmPoster: "assets/film_poster.jpg",
+    reveal: "assets/reveal.mp4",
+    curtainPoster: "assets/curtain.webp",
+    loop: "assets/loop.mp4",
+    coupleStill: "assets/couple.webp",
+    ganesh: "assets/ganesh.webp",
+    venuePhoto: "assets/venue.webp"
   },
 
-  // Calendar event description
+  // Calendar event details
   calendar: {
     title: "Wedding of Ayushi & Aman",
     details:

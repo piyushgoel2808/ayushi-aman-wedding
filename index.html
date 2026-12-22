@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en" data-theme="wine">
+<html lang="en" data-theme="rani">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Ayushi &amp; Aman · Wedding Invitation</title>
-  <meta name="description" content="With the blessings of Almighty &amp; our Elders, together with our families, we joyfully invite you to celebrate the wedding of Ayushi &amp; Aman — Wednesday, 27th January 2027, Seven Seas Hotel, New Delhi." />
+  <meta name="description" content="With the blessings of Almighty &amp; our Elders, together with our families, we joyfully invite you to celebrate the wedding of Ayushi &amp; Aman — Wednesday, 27th January 2027, Seven Seas Hotel, Rohini, New Delhi." />
   <meta name="theme-color" content="#3b0a1d" id="metaThemeColor" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="dark light" />
   <meta name="format-detection" content="telephone=no" />
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ayushi &amp; Aman · Wedding Invitation" />
   <meta property="og:title" content="Ayushi &amp; Aman · Wedding Invitation" />
-  <meta property="og:description" content="Wednesday, 27th January 2027 · Seven Seas Hotel, Rohini, New Delhi. Tap the wax seal to open." />
+  <meta property="og:description" content="Wednesday, 27th January 2027 · Seven Seas Hotel, Rohini, New Delhi. Tap the seal to open." />
   <meta property="og:url" content="https://piyushgoel2808.github.io/ayushi-aman-wedding/" />
   <meta property="og:image" content="https://piyushgoel2808.github.io/ayushi-aman-wedding/assets/og-image.jpg" />
   <meta property="og:image:secure_url" content="https://piyushgoel2808.github.io/ayushi-aman-wedding/assets/og-image.jpg" />
@@ -28,811 +28,402 @@
   <meta name="twitter:description" content="Wednesday, 27th January 2027 · Seven Seas Hotel, Rohini, New Delhi." />
   <meta name="twitter:image" content="https://piyushgoel2808.github.io/ayushi-aman-wedding/assets/og-image.jpg" />
 
-  <!-- Favicon (AA Monogram) -->
+  <!-- Preload opening door artwork -->
+  <link rel="preload" as="image" href="assets/doors_rani.webp" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/og-image.jpg" />
 
-  <!-- Google Fonts: Cormorant Garamond + Jost + Tiro Devanagari Hindi -->
+  <!-- Google Fonts matching reference card -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
-
-  <!-- Inline reusable SVG symbols -->
-  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- Reusable SVG defs & symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <!-- AA Monogram inside concentric circle -->
-      <symbol id="icon-monogram" viewBox="0 0 96 96">
-        <circle cx="48" cy="48" r="42" fill="none" stroke="currentColor" stroke-width="1.35" />
-        <circle cx="48" cy="48" r="36" fill="none" stroke="currentColor" stroke-width="0.65" stroke-opacity="0.52" />
-        <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <linearGradient id="ogr" x1="0" x2="1">
+        <stop offset="0" stop-color="#c8963c" stop-opacity="0" />
+        <stop offset=".5" stop-color="#c8963c" />
+        <stop offset="1" stop-color="#c8963c" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="dflame" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fffbe0" />
+        <stop offset=".45" stop-color="#ffc93c" />
+        <stop offset="1" stop-color="#f0600a" />
+      </linearGradient>
+      <radialGradient id="dglow">
+        <stop offset="0" stop-color="#ffd36a" stop-opacity=".58" />
+        <stop offset="1" stop-color="#ffd36a" stop-opacity="0" />
+      </radialGradient>
+      <symbol id="orn" viewBox="0 0 160 16">
+        <path d="M0 8H64M96 8H160" stroke="url(#ogr)" stroke-width="1.3" />
+        <path d="M80 1.5l5.5 6.5-5.5 6.5-5.5-6.5z" fill="#c8963c" />
+        <circle cx="69" cy="8" r="1.8" fill="#c8963c" />
+        <circle cx="91" cy="8" r="1.8" fill="#c8963c" />
+      </symbol>
+      <symbol id="aa-mono" viewBox="0 0 96 96">
+        <circle cx="48" cy="48" r="42" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="48" cy="48" r="36" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.55" />
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M27.5 63.5 39 31.5 50.5 63.5" />
           <path d="M32 52.8h14" />
           <path d="M45.5 63.5 57 31.5 68.5 63.5" />
           <path d="M50 52.8h14" />
         </g>
       </symbol>
-
-      <!-- Subtle jharokha / cusped arch line art -->
-      <symbol id="motif-arch" viewBox="0 0 420 560">
-        <path d="M24 548V240C24 142 96 106 154 78C178 66 196 42 210 18C224 42 242 66 266 78C324 106 396 142 396 240V548" fill="none" stroke="currentColor" stroke-width="1.1" />
-        <path d="M44 548V248C44 162 108 128 162 102C182 92 198 72 210 50C222 72 238 92 258 102C312 128 376 162 376 248V548" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.6" />
-        <circle cx="210" cy="215" r="108" fill="none" stroke="currentColor" stroke-width="0.55" stroke-dasharray="3 8" stroke-opacity="0.55" />
-      </symbol>
-
-      <!-- Delicate minimal mandala watermark -->
-      <symbol id="motif-mandala" viewBox="0 0 240 240">
-        <g fill="none" stroke="currentColor" stroke-width="0.75">
-          <circle cx="120" cy="120" r="108" stroke-dasharray="2 6" />
-          <circle cx="120" cy="120" r="88" />
-          <circle cx="120" cy="120" r="64" stroke-opacity="0.7" />
-          <circle cx="120" cy="120" r="34" />
-          <path d="M120 12c12 22 12 40 0 54-12-14-12-32 0-54ZM120 228c12-22 12-40 0-54-12 14-12 32 0 54ZM12 120c22-12 40-12 54 0-14 12-32 12-54 0ZM228 120c-22-12-40-12-54 0 14 12 32 12 54 0Z" stroke-opacity="0.7" />
-          <path d="M43.6 43.6c24 7 36.7 19.8 38.2 38.2-18.4-1.5-31.2-14.2-38.2-38.2ZM196.4 196.4c-24-7-36.7-19.8-38.2-38.2 18.4 1.5 31.2 14.2 38.2 38.2ZM196.4 43.6c-7 24-19.8 36.7-38.2 38.2 1.5-18.4 14.2-31.2 38.2-38.2ZM43.6 196.4c7-24 19.8-36.7 38.2-38.2-1.5 18.4-14.2 31.2-38.2 38.2Z" stroke-opacity="0.55" />
-        </g>
-      </symbol>
-
-      <!-- Minimal lotus / diya flourish -->
-      <symbol id="icon-lotus" viewBox="0 0 48 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M24 3c3.2 5.2 3.2 10.6 0 15.5C20.8 13.6 20.8 8.2 24 3Z" />
-          <path d="M24 18.5C18.5 16.5 15.2 12 14.5 7c4.8 1 8 5.2 9.5 11.5Z" />
-          <path d="M24 18.5c5.5-2 8.8-6.5 9.5-11.5-4.8 1-8 5.2-9.5 11.5Z" />
-          <path d="M8 14c3.5-.5 6.8 1.2 9 4.5-4.5.8-7.7-.6-9-4.5Z" stroke-opacity="0.7" />
-          <path d="M40 14c-3.5-.5-6.8 1.2-9 4.5 4.5.8 7.7-.6 9-4.5Z" stroke-opacity="0.7" />
-          <path d="M18 21h12" stroke-opacity="0.6" />
-        </g>
-      </symbol>
-
-      <!-- Programme line icons -->
-      <symbol id="icon-barat" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 20V11c0-3.5 3.6-5.2 8-8 4.4 2.8 8 4.5 8 8v9" />
-          <path d="M8 20v-5.5c0-2.2 1.8-3.5 4-4.5 2.2 1 4 2.3 4 4.5V20" />
-          <path d="M2 20h20" />
-          <circle cx="12" cy="14.5" r="0.8" fill="currentColor" stroke="none" />
-        </g>
-      </symbol>
-
-      <symbol id="icon-dinner" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3.5 16.5h17" />
-          <path d="M5.5 16.5a6.5 6.5 0 0 1 13 0" />
-          <path d="M12 10V8" />
-          <circle cx="12" cy="7" r="1" />
-          <path d="M5 19.5h14" />
-        </g>
-      </symbol>
-
-      <symbol id="icon-vidaai" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18.8 14.4A7.2 7.2 0 1 1 9.6 5.2a5.7 5.7 0 0 0 9.2 9.2Z" />
-          <path d="M17.5 4.5v3M16 6h3" />
-          <circle cx="20" cy="10.2" r="0.6" fill="currentColor" stroke="none" />
-        </g>
-      </symbol>
-
-      <!-- UI Icons -->
-      <symbol id="icon-home" viewBox="0 0 24 24">
-        <path d="M4 10.8 12 4l8 6.8V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5.5h-5V20.5h-4A1.5 1.5 0 0 1 4 19v-8.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="icon-families" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 19.5s-7-4.4-7-9.6A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7 2.5c0 5.2-7 9.6-7 9.6Z" />
-        </g>
-      </symbol>
-      <symbol id="icon-programme" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <circle cx="12" cy="12" r="8.2" />
-          <path d="M12 7.5V12l3 2" />
-        </g>
-      </symbol>
-      <symbol id="icon-venue" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20.5s6.5-5.6 6.5-11a6.5 6.5 0 1 0-13 0c0 5.4 6.5 11 6.5 11Z" />
-          <circle cx="12" cy="9.5" r="2.3" />
-        </g>
-      </symbol>
-      <symbol id="icon-wishes" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4.5 6.5h15a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3.5V17H4.5A1.5 1.5 0 0 1 3 15.5V8a1.5 1.5 0 0 1 1.5-1.5Z" />
-        </g>
-      </symbol>
-      <symbol id="icon-contact" viewBox="0 0 24 24">
-        <path d="M6.8 4.2h3l1.3 4-2 1.8a12.8 12.8 0 0 0 4.9 4.9l1.8-2 4 1.3v3a1.8 1.8 0 0 1-2 1.8C10.7 18.2 5.8 13.3 5 6.2a1.8 1.8 0 0 1 1.8-2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="icon-whatsapp" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.8 20.5l4.4-1A8.4 8.4 0 1 0 12 3.5Z" />
-          <path d="M9.4 8.8c.2-.3.5-.3.7-.3h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.5.6c-.1.2-.1.4 0 .6a6.4 6.4 0 0 0 2.5 2.3c.2.1.4.1.6-.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.2-.8 1.6-.6.3-1.4.4-2.3.1a9.8 9.8 0 0 1-5-4.4c-.5-.8-.8-1.7-.7-2.5.1-.5.3-.9.7-1Z" />
-        </g>
-      </symbol>
-      <symbol id="icon-calendar" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
-          <path d="M8 3.2v3.6M16 3.2v3.6M3.5 9.5h17" />
-        </g>
-      </symbol>
-      <symbol id="icon-copy" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
-          <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
-        </g>
-      </symbol>
-      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
-        <path d="M12 19V5M6.5 10.5 12 5l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="icon-arrow-down" viewBox="0 0 24 24">
-        <path d="M12 5v14M6.5 13.5 12 19l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="icon-arrow-right" viewBox="0 0 24 24">
-        <path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="icon-directions" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2.8 21.2 12 12 21.2 2.8 12 12 2.8Z" />
-          <path d="M9.5 14.5v-3a1 1 0 0 1 1-1h4.5M12.5 8l2.5 2.5L12.5 13" />
-        </g>
-      </symbol>
-      <symbol id="icon-music-on" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V6.5l10-2v11.5" />
-          <circle cx="6.5" cy="18" r="2.5" />
-          <circle cx="16.5" cy="16" r="2.5" />
-        </g>
-      </symbol>
-      <symbol id="icon-music-off" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V6.5l10-2v11.5" />
-          <circle cx="6.5" cy="18" r="2.5" />
-          <circle cx="16.5" cy="16" r="2.5" />
-          <path d="M3.5 3.5l17 17" />
-        </g>
-      </symbol>
-      <symbol id="icon-check" viewBox="0 0 24 24">
-        <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      </symbol>
     </defs>
   </svg>
-</head>
-<body class="is-locked">
-  <!-- Skip link for keyboard accessibility -->
-  <a class="skip-link" href="#main">Skip to invitation</a>
 
-  <!-- Scroll Progress Gold Hairline -->
-  <div class="scroll-progress" aria-hidden="true">
-    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
-  </div>
+  <div id="app">
+    <!-- Thin gold scroll-progress hairline -->
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
-  <!-- Ambient sparse gold dust canvas (kept behind content for crisp readability) -->
-  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <!-- Top-right Sound Toggle (shown after opening) -->
+    <button type="button" class="topbtn" id="mute" aria-label="Mute audio" hidden>
+      <svg id="muteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+      </svg>
+    </button>
 
-  <!-- Music Toggle (off by default until seal tap; remembers state) -->
-  <button
-    type="button"
-    id="musicToggle"
-    class="music-btn"
-    aria-label="Play background music"
-    aria-pressed="false"
-    title="Toggle music"
-    hidden
-  >
-    <svg class="music-btn__icon music-btn__icon--on" aria-hidden="true"><use href="#icon-music-on" /></svg>
-    <svg class="music-btn__icon music-btn__icon--off" aria-hidden="true"><use href="#icon-music-off" /></svg>
-    <span class="music-btn__pulse" aria-hidden="true"></span>
-  </button>
+    <!-- Scrollable Wedding Card -->
+    <main id="card" aria-label="Ayushi and Aman Wedding Invitation">
 
-  <!-- =================================================================
-       0. OPENING SCREEN — Wax Seal & Parting Curtain
-       ================================================================= -->
-  <div
-    id="opening"
-    class="opening"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="openingTitle"
-  >
-    <!-- Soft ivory stationery underlay revealed as curtains part -->
-    <div class="opening__backdrop" aria-hidden="true"></div>
-
-    <!-- Left & Right Velvet Curtains -->
-    <div class="curtain curtain--left" aria-hidden="true">
-      <div class="curtain__pleats"></div>
-      <div class="curtain__trim"></div>
-    </div>
-    <div class="curtain curtain--right" aria-hidden="true">
-      <div class="curtain__pleats"></div>
-      <div class="curtain__trim"></div>
-    </div>
-
-    <!-- Center ivory card accent & wax seal trigger -->
-    <div class="opening__stage">
-      <p class="opening__deva" lang="hi">शुभ विवाह</p>
-      <h2 id="openingTitle" class="opening__names">
-        Ayushi <span class="opening__amp">&amp;</span> Aman
-      </h2>
-      <p class="opening__date">27 · 01 · 2027</p>
-
-      <div class="seal-wrap">
-        <span class="seal-halo" aria-hidden="true"></span>
-        <button
-          type="button"
-          id="waxSealBtn"
-          class="wax-seal"
-          aria-label="Tap the seal to open the wedding invitation"
-        >
-          <svg class="wax-seal__svg" viewBox="0 0 180 180" aria-hidden="true">
-            <defs>
-              <radialGradient id="waxGrad" cx="38%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#8a2346" />
-                <stop offset="48%" stop-color="#5a122b" />
-                <stop offset="86%" stop-color="#350819" />
-                <stop offset="100%" stop-color="#22040f" />
-              </radialGradient>
-              <linearGradient id="sealGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f2e0b6" />
-                <stop offset="45%" stop-color="#d4ad62" />
-                <stop offset="100%" stop-color="#a8803c" />
-              </linearGradient>
-              <filter id="sealShadow" x="-18%" y="-18%" width="136%" height="136%">
-                <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#140208" flood-opacity="0.65" />
-              </filter>
-            </defs>
-
-            <!-- Organic hand-poured wax rim -->
-            <path
-              filter="url(#sealShadow)"
-              fill="url(#waxGrad)"
-              stroke="#2a0613"
-              stroke-width="1.2"
-              d="M90 10 C108 9 124 14 139 24 C153 33 163 48 167 66 C172 86 170 107 161 124 C153 141 141 155 123 163 C106 171 84 172 65 166 C46 160 30 147 21 129 C11 111 9 89 14 70 C19 51 31 35 47 24 C61 15 74 11 90 10 Z"
-            />
-            <!-- Inner bevelled wax lip -->
-            <circle cx="90" cy="90" r="63" fill="none" stroke="rgba(242,224,182,0.22)" stroke-width="2" />
-            <circle cx="90" cy="90" r="57" fill="rgba(28,4,13,0.28)" stroke="url(#sealGold)" stroke-width="1.6" />
-            <circle cx="90" cy="90" r="50.5" fill="none" stroke="url(#sealGold)" stroke-width="0.7" stroke-dasharray="3 4" stroke-opacity="0.72" />
-
-            <!-- Embossed AA Monogram -->
-            <g fill="none" stroke="url(#sealGold)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M58 111 76 64 94 111" />
-              <path d="M64.8 95.5h22.4" />
-              <path d="M86 111 104 64 122 111" />
-              <path d="M92.8 95.5h22.4" />
-            </g>
-
-            <!-- Crack line animated on tap -->
-            <path
-              class="wax-seal__crack"
-              d="M92 14 L86 48 L96 76 L83 108 L93 137 L87 167"
-              fill="none"
-              stroke="#f5e6c4"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </button>
-      </div>
-
-      <p class="opening__hint">Tap the seal to open</p>
-    </div>
-
-    <!-- Burst canvas for subtle gold sparks when seal opens -->
-    <canvas id="sealBurstCanvas" class="seal-burst-canvas" aria-hidden="true"></canvas>
-  </div>
-
-  <!-- =================================================================
-       FLOATING GLASS DOCK (Bottom on mobile, Top on desktop)
-       ================================================================= -->
-  <nav id="glassDock" class="glass-dock" aria-label="Primary invitation navigation">
-    <ul class="glass-dock__list">
-      <li>
-        <a href="#home" class="glass-dock__link is-active" data-section="home">
-          <svg aria-hidden="true"><use href="#icon-home" /></svg>
-          <span>Home</span>
-        </a>
-      </li>
-      <li>
-        <a href="#families" class="glass-dock__link" data-section="families">
-          <svg aria-hidden="true"><use href="#icon-families" /></svg>
-          <span>Families</span>
-        </a>
-      </li>
-      <li>
-        <a href="#programme" class="glass-dock__link" data-section="programme">
-          <svg aria-hidden="true"><use href="#icon-programme" /></svg>
-          <span>Programme</span>
-        </a>
-      </li>
-      <li>
-        <a href="#venue" class="glass-dock__link" data-section="venue">
-          <svg aria-hidden="true"><use href="#icon-venue" /></svg>
-          <span>Venue</span>
-        </a>
-      </li>
-      <li>
-        <a href="#wishes" class="glass-dock__link" data-section="wishes">
-          <svg aria-hidden="true"><use href="#icon-wishes" /></svg>
-          <span>Wishes</span>
-        </a>
-      </li>
-      <li>
-        <a href="#contact" class="glass-dock__link" data-section="contact">
-          <svg aria-hidden="true"><use href="#icon-contact" /></svg>
-          <span>Contact</span>
-        </a>
-      </li>
-    </ul>
-  </nav>
-
-  <!-- =================================================================
-       MAIN SCROLL EXPERIENCE
-       ================================================================= -->
-  <main id="main" class="page">
-
-    <!-- 1. HERO -->
-    <section id="home" class="section hero" aria-label="Wedding Invitation Hero">
-      <div class="hero__halo" aria-hidden="true"></div>
-      <svg class="hero__arch" aria-hidden="true"><use href="#motif-arch" /></svg>
-      <svg class="hero__mandala" aria-hidden="true"><use href="#motif-mandala" /></svg>
-
-      <div class="hero__inner">
-        <div class="hero__monogram hero-reveal" style="--d: 0ms">
-          <svg aria-hidden="true"><use href="#icon-monogram" /></svg>
+      <!-- 1. CURTAIN REVEAL + LOOPING COUPLE SCENE -->
+      <section class="reveal" id="reveal" aria-label="Ayushi and Aman">
+        <img class="still" id="rvStill" src="assets/couple.webp" alt="Stylized Indian wedding couple illustration inside a jharokha arch" />
+        <video id="rvA" muted playsinline webkit-playsinline preload="metadata" poster="assets/curtain.webp" src="assets/reveal.mp4"></video>
+        <video id="rvB" class="lp" muted playsinline webkit-playsinline loop preload="metadata" poster="assets/couple.webp" src="assets/loop.mp4"></video>
+        <div class="cur l" aria-hidden="true"></div>
+        <div class="cur r" aria-hidden="true"></div>
+        <div class="rbot">
+          <div class="rk">SHUBH VIVAH</div>
+          <div class="rnames gold"><span>Ayushi</span><em>weds</em><span>Aman</span></div>
+          <p class="rfor">27 · 01 · 2027 · New Delhi</p>
+          <a href="#home" class="rcue" aria-label="Scroll down to invitation">
+            Scroll down
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
+          </a>
         </div>
+      </section>
 
-        <p class="hero__deva hero-reveal" style="--d: 140ms" lang="hi">शुभ विवाह</p>
-
-        <h1 class="hero__title hero-reveal" style="--d: 280ms">
-          <span class="shimmer-text">Ayushi</span>
-          <span class="hero__weds">weds</span>
-          <span class="shimmer-text">Aman</span>
-        </h1>
-
-        <div class="ornament hero-reveal" style="--d: 420ms" aria-hidden="true">
-          <span></span><i></i><span></span>
+      <!-- 2. HERO -->
+      <section class="hero slim" id="home">
+        <div class="jaali" aria-hidden="true"></div>
+        <img class="emblem rv" src="assets/ganesh.webp" alt="Golden Ganesha emblem" loading="lazy" decoding="async" />
+        <div class="bless gold rv">With the blessings of Almighty &amp; our Elders</div>
+        <h1 class="shubh deva gold rv" lang="hi">शुभ विवाह</h1>
+        <div class="names gold rv">
+          <span>Ayushi</span><span class="amp">weds</span><span>Aman</span>
         </div>
+        <p class="inv rv">Together with our families, we joyfully invite you to celebrate the wedding of</p>
+        <div class="date-pill rv">27 · 01 · 2027</div>
+        <a href="#sFamilies" class="cue rv" aria-label="Scroll to family details">
+          Scroll down
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
+        </a>
+      </section>
 
-        <p class="hero__date hero-reveal" style="--d: 520ms">27 · 01 · 2027</p>
-      </div>
+      <svg class="scallop" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"></svg>
 
-      <a href="#blessing" class="scroll-cue hero-reveal" style="--d: 680ms" aria-label="Scroll down to invitation details">
-        <span class="scroll-cue__label">Scroll</span>
-        <svg aria-hidden="true"><use href="#icon-arrow-down" /></svg>
-      </a>
-    </section>
+      <!-- 3. FAMILIES -->
+      <section class="sec" id="sFamilies" aria-label="Families">
+        <div class="kicker rv">Families</div>
+        <h2 class="h2 rv">Two Families, One Celebration</h2>
+        <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
-    <!-- 2. BLESSING -->
-    <section id="blessing" class="section blessing" aria-label="Blessing and Invitation">
-      <div class="container narrow">
-        <svg class="section-flourish reveal" aria-hidden="true"><use href="#icon-lotus" /></svg>
-        <p class="eyebrow reveal" style="--delay: 80ms">
-          With the blessings of Almighty &amp; our Elders
-        </p>
-        <div class="ornament ornament--compact reveal" style="--delay: 140ms" aria-hidden="true">
-          <span></span><i></i><span></span>
-        </div>
-        <p class="blessing__line reveal" style="--delay: 200ms">
-          Together with our families, we joyfully invite you to celebrate the wedding of
-        </p>
-      </div>
-    </section>
-
-    <!-- 3. FAMILIES -->
-    <section id="families" class="section families" aria-label="The Bride and Groom Families">
-      <div class="container">
-        <div class="families__grid">
-          <!-- Bride Card -->
-          <article class="glass-card family-card reveal" style="--delay: 0ms">
-            <span class="family-card__corner family-card__corner--tl" aria-hidden="true"></span>
-            <span class="family-card__corner family-card__corner--br" aria-hidden="true"></span>
-            <p class="card-kicker">The Bride</p>
-            <h2 class="family-card__name shimmer-text">AYUSHI</h2>
-            <div class="ornament ornament--tiny" aria-hidden="true"><span></span><i></i><span></span></div>
-            <p class="family-card__line">
-              <span class="family-card__rel">Daughter of</span>
+        <div class="fam-wrap">
+          <article class="fam-card rv">
+            <span class="fam-tag caps">The Bride</span>
+            <h3 class="fam-name">AYUSHI</h3>
+            <p class="fam-line">
+              <b>Daughter of</b>
               Mrs. Rachna Garg &amp; Mr. Amit Garg
             </p>
-            <p class="family-card__line family-card__line--elder">
-              <span class="family-card__rel">Granddaughter of</span>
+            <p class="fam-line elder">
+              <b>Granddaughter of</b>
               Late Mrs. Sushila Rani &amp; Late Mr. Jai Chand Garg
             </p>
           </article>
 
-          <!-- Connector -->
-          <div class="families__connector reveal" style="--delay: 140ms" aria-hidden="true">
-            <span class="families__rule"></span>
-            <span class="families__weds">weds</span>
-            <span class="families__rule"></span>
+          <div class="fam-weds rv" aria-hidden="true">
+            <i></i><span>weds</span><i></i>
           </div>
 
-          <!-- Groom Card -->
-          <article class="glass-card family-card reveal" style="--delay: 220ms">
-            <span class="family-card__corner family-card__corner--tl" aria-hidden="true"></span>
-            <span class="family-card__corner family-card__corner--br" aria-hidden="true"></span>
-            <p class="card-kicker">The Groom</p>
-            <h2 class="family-card__name shimmer-text">AMAN</h2>
-            <div class="ornament ornament--tiny" aria-hidden="true"><span></span><i></i><span></span></div>
-            <p class="family-card__line">
-              <span class="family-card__rel">Son of</span>
+          <article class="fam-card rv">
+            <span class="fam-tag caps">The Groom</span>
+            <h3 class="fam-name">AMAN</h3>
+            <p class="fam-line">
+              <b>Son of</b>
               Mrs. Meena Aggarwal &amp; Mr. Mukesh Aggarwal
             </p>
-            <p class="family-card__line family-card__line--elder">
-              <span class="family-card__rel">Grandson of</span>
+            <p class="fam-line elder">
+              <b>Grandson of</b>
               Mrs. Chameli Devi &amp; Mr. Ishwar Chand Mittal
             </p>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. THE DATE — Swipe to Reveal + Live Countdown + Add to Calendar -->
-    <section id="date" class="section date-section" aria-label="Save the Date and Countdown">
-      <div class="container narrow">
-        <p class="eyebrow reveal">Save the Date</p>
-        <h2 class="section-heading reveal" style="--delay: 80ms">The Auspicious Day</h2>
+      <!-- 4. SCRATCH TO REVEAL DATE & COUNTDOWN -->
+      <section class="sec" id="sDate" aria-label="Save the Date and Countdown">
+        <div class="kicker rv">Save the Date</div>
+        <h2 class="h2 rv">When is the Wedding?</h2>
+        <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
-        <!-- Pointer-driven Swipe-to-Reveal Date Strip (accessible slider fallback) -->
-        <div class="glass-card date-reveal-card reveal" style="--delay: 140ms">
-          <div
-            id="swipeTrack"
-            class="swipe-track"
-            role="slider"
-            tabindex="0"
-            aria-label="Swipe or press Enter to reveal the wedding date"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="0"
-            aria-valuetext="Hidden. Swipe right or press Enter to reveal Wednesday, 27th January 2027."
-          >
-            <!-- Underlying Revealed Date -->
-            <div class="swipe-track__underlay" aria-live="polite">
-              <p class="swipe-track__revealed-label">Wedding Day</p>
-              <p class="swipe-track__revealed-date">Wednesday, 27th January 2027</p>
-            </div>
-
-            <!-- Sliding Gold Curtain Veil -->
-            <div id="swipeVeil" class="swipe-track__veil">
-              <span class="swipe-track__shimmer" aria-hidden="true"></span>
-              <span class="swipe-track__prompt">Swipe to reveal the date</span>
-            </div>
-
-            <!-- Tactile Handle Knob -->
-            <div id="swipeHandle" class="swipe-track__handle" aria-hidden="true">
-              <svg><use href="#icon-arrow-right" /></svg>
-            </div>
+        <div class="scratch rv" id="scratch" role="button" tabindex="0" aria-label="Scratch, tap, or press Enter to reveal the wedding date: Wednesday, 27th January 2027">
+          <div class="under" aria-live="polite">
+            <div class="day">WEDNESDAY</div>
+            <div class="dd">27</div>
+            <div class="mm">JANUARY 2027</div>
+            <div class="muh">Reception of Barat · 8:00 PM</div>
           </div>
-
-          <p id="swipeHint" class="date-reveal-card__hint">
-            Drag right, tap the arrow, or press Enter
-          </p>
+          <canvas id="scv" aria-hidden="true"></canvas>
         </div>
+        <p class="hint" id="dHint">Swipe or scratch the gold card to reveal the date</p>
 
-        <!-- Live Countdown to 27 Jan 2027, 8:00 PM IST -->
-        <div id="countdownWrap" class="countdown-wrap reveal" style="--delay: 220ms" aria-label="Countdown to 27 January 2027, 8:00 PM IST">
-          <div class="countdown" id="countdown">
-            <div class="glass-tile countdown__item">
-              <span class="countdown__num" id="cdDays">00</span>
-              <span class="countdown__label">Days</span>
-            </div>
-            <div class="glass-tile countdown__item">
-              <span class="countdown__num" id="cdHours">00</span>
-              <span class="countdown__label">Hours</span>
-            </div>
-            <div class="glass-tile countdown__item">
-              <span class="countdown__num" id="cdMinutes">00</span>
-              <span class="countdown__label">Minutes</span>
-            </div>
-            <div class="glass-tile countdown__item">
-              <span class="countdown__num" id="cdSeconds">00</span>
-              <span class="countdown__label">Seconds</span>
-            </div>
-          </div>
-          <p class="countdown__caption" id="countdownCaption">Counting down to 27 Jan 2027, 8:00 PM IST</p>
+        <div class="count" id="count" aria-live="polite">
+          <div><b id="cD">--</b><span>Days</span></div>
+          <div><b id="cH">--</b><span>Hours</span></div>
+          <div><b id="cM">--</b><span>Minutes</span></div>
+          <div><b id="cS">--</b><span>Seconds</span></div>
         </div>
+        <p class="count-cap" id="countCap">Counting down to 27 Jan 2027, 8:00 PM IST</p>
 
-        <!-- Add to Calendar Popover Trigger -->
-        <div class="calendar-control reveal" style="--delay: 280ms">
-          <button
-            type="button"
-            id="calendarBtn"
-            class="btn btn--gold"
-            aria-haspopup="menu"
-            aria-expanded="false"
-            aria-controls="calendarMenu"
-          >
-            <svg aria-hidden="true"><use href="#icon-calendar" /></svg>
-            <span>Add to Calendar</span>
+        <div class="btns rv">
+          <a class="btn pri" id="vCal" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+            Google Calendar
+          </a>
+          <button type="button" class="btn ghost" id="icsBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 20h14" /></svg>
+            Download .ics
           </button>
+        </div>
+      </section>
 
-          <div id="calendarMenu" class="glass-card calendar-menu" role="menu" hidden>
-            <a
-              id="googleCalendarLink"
-              class="calendar-menu__item"
-              role="menuitem"
-              href="https://calendar.google.com/calendar/render?action=TEMPLATE"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Google Calendar</span>
-              <svg aria-hidden="true"><use href="#icon-arrow-right" /></svg>
-            </a>
-            <button type="button" id="downloadIcsBtn" class="calendar-menu__item" role="menuitem">
-              <span>Download .ics file (Apple / Outlook)</span>
-              <svg aria-hidden="true"><use href="#icon-arrow-right" /></svg>
-            </button>
+      <!-- 5. WEDDING PROGRAMME (Dark Maroon Timeline with Flickering Diyas) -->
+      <div id="dayWrap">
+        <svg class="scallop up" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <section class="sec dsec" id="sDay" aria-label="Wedding Programme">
+          <div class="jaali" aria-hidden="true"></div>
+          <div class="kicker rv">Wednesday, 27th January 2027</div>
+          <h2 class="h2 rv">Wedding Programme</h2>
+          <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
+          <div class="tlw">
+            <div class="tl-line" aria-hidden="true"><i id="tlFill"></i></div>
+            <ol class="tl" id="tl">
+              <li>
+                <time>8:00 PM</time>
+                <h3>Reception of Barat</h3>
+              </li>
+              <li>
+                <time>9:00 PM</time>
+                <h3>Dinner</h3>
+              </li>
+              <li>
+                <time>5:00 AM</time>
+                <h3>Vidaai</h3>
+                <p><em>Taron Ki Chaav Mein</em></p>
+              </li>
+            </ol>
           </div>
-        </div>
+        </section>
+        <svg class="scallop" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
-    </section>
 
-    <!-- 5. WEDDING PROGRAMME -->
-    <section id="programme" class="section programme" aria-label="Wedding Programme">
-      <div class="container narrow">
-        <p class="eyebrow reveal">Wedding Programme</p>
-        <h2 class="section-heading reveal" style="--delay: 80ms">Wednesday, 27th January 2027</h2>
+      <!-- 6. VENUE -->
+      <section class="sec venue" id="sVenue" aria-label="Venue and Directions">
+        <div class="kicker rv">Venue</div>
+        <h2 class="h2 rv">Seven Seas Hotel</h2>
+        <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
-        <div class="timeline" id="programmeTimeline">
-          <div class="timeline__track" aria-hidden="true">
-            <div class="timeline__fill" id="timelineFill"></div>
-          </div>
-
-          <!-- Node 1: Reception of Barat -->
-          <article class="timeline__item reveal" style="--delay: 60ms">
-            <div class="timeline__node" aria-hidden="true">
-              <svg><use href="#icon-barat" /></svg>
-            </div>
-            <div class="glass-card timeline__card">
-              <p class="timeline__time">8:00 PM</p>
-              <h3 class="timeline__title">Reception of Barat</h3>
-            </div>
-          </article>
-
-          <!-- Node 2: Dinner -->
-          <article class="timeline__item reveal" style="--delay: 140ms">
-            <div class="timeline__node" aria-hidden="true">
-              <svg><use href="#icon-dinner" /></svg>
-            </div>
-            <div class="glass-card timeline__card">
-              <p class="timeline__time">9:00 PM</p>
-              <h3 class="timeline__title">Dinner</h3>
-            </div>
-          </article>
-
-          <!-- Node 3: Vidaai -->
-          <article class="timeline__item reveal" style="--delay: 220ms">
-            <div class="timeline__node" aria-hidden="true">
-              <svg><use href="#icon-vidaai" /></svg>
-            </div>
-            <div class="glass-card timeline__card">
-              <p class="timeline__time">5:00 AM</p>
-              <h3 class="timeline__title">Vidaai</h3>
-              <p class="timeline__subtitle">Taron Ki Chaav Mein</p>
-            </div>
-          </article>
+        <div class="arch rv">
+          <div class="fr"></div>
+          <img class="ph" src="assets/venue.webp" alt="Illuminated wedding venue arch" loading="lazy" decoding="async" />
         </div>
-      </div>
-    </section>
 
-    <!-- 6. VENUE -->
-    <section id="venue" class="section venue" aria-label="Wedding Venue and Directions">
-      <div class="container narrow">
-        <p class="eyebrow reveal">Venue</p>
-        <h2 class="section-heading reveal" style="--delay: 80ms">Seven Seas Hotel</h2>
-        <p class="venue__address reveal" style="--delay: 140ms">
-          12, Mangalam Place, Sector 3, Rohini, New Delhi – 110085
-        </p>
+        <div class="vname rv">Seven Seas Hotel</div>
+        <div class="vaddr rv">12, Mangalam Place, Sector 3,<br />Rohini, New Delhi – 110085</div>
 
-        <div class="glass-card venue-card reveal" style="--delay: 200ms">
-          <div class="venue-map">
-            <div class="venue-map__fallback" aria-hidden="true">
-              <svg><use href="#icon-venue" /></svg>
-              <span>Seven Seas Hotel · Rohini, New Delhi</span>
-            </div>
-            <iframe
-              id="venueMapFrame"
-              title="Map showing Seven Seas Hotel, 12, Mangalam Place, Sector 3, Rohini, New Delhi"
-              src="https://maps.google.com/maps?q=Seven%20Seas%20Hotel%2C%2012%20Mangalam%20Place%2C%20Sector%203%2C%20Rohini%2C%20New%20Delhi%20110085&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
-          </div>
-
-          <div class="venue-card__actions">
-            <a
-              id="directionsLink"
-              class="btn btn--gold"
-              href="https://www.google.com/maps/dir/?api=1&destination=Seven+Seas+Hotel,+12+Mangalam+Place,+Sector+3,+Rohini,+New+Delhi+110085"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg aria-hidden="true"><use href="#icon-directions" /></svg>
-              <span>Get Directions</span>
-            </a>
-
-            <button type="button" id="copyAddressBtn" class="btn btn--ghost">
-              <svg aria-hidden="true"><use href="#icon-copy" /></svg>
-              <span>Copy Address</span>
-            </button>
-          </div>
+        <div class="map-box rv">
+          <iframe
+            title="Google Map showing Seven Seas Hotel, 12, Mangalam Place, Sector 3, Rohini, New Delhi"
+            src="https://maps.google.com/maps?q=Seven%20Seas%20Hotel%2C%2012%20Mangalam%20Place%2C%20Sector%203%2C%20Rohini%2C%20New%20Delhi%20110085&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
         </div>
-      </div>
-    </section>
 
-    <!-- 7. WISHES & BLESSINGS (Message box only — no headcount, no attendance, no plus-ones) -->
-    <section id="wishes" class="section wishes" aria-label="Wishes and Blessings">
-      <div class="container narrow">
-        <p class="eyebrow reveal">Wishes &amp; Blessings</p>
-        <h2 class="section-heading reveal" style="--delay: 80ms">Leave a Note for the Couple</h2>
-        <p class="section-lead reveal" style="--delay: 140ms">
-          Your warm words and blessings mean the world to Ayushi &amp; Aman.
-        </p>
-
-        <div class="glass-card wishes-card reveal" style="--delay: 200ms">
-          <form id="wishesForm" class="wishes-form" novalidate>
-            <div class="field">
-              <label for="wishName" class="field__label">Name <span class="field__opt">(optional)</span></label>
-              <input
-                type="text"
-                id="wishName"
-                name="name"
-                class="field__input"
-                maxlength="80"
-                autocomplete="name"
-                placeholder="Your name or family"
-              />
-            </div>
-
-            <div class="field">
-              <label for="wishMessage" class="field__label">Message</label>
-              <textarea
-                id="wishMessage"
-                name="message"
-                class="field__input field__textarea"
-                rows="4"
-                maxlength="800"
-                required
-                placeholder="Write your wishes and blessings for Ayushi &amp; Aman…"
-              ></textarea>
-              <p id="wishError" class="field__error" role="alert" hidden></p>
-            </div>
-
-            <button type="submit" id="wishSubmitBtn" class="btn btn--gold btn--full">
-              <svg aria-hidden="true"><use href="#icon-whatsapp" /></svg>
-              <span id="wishSubmitLabel">Send Wishes via WhatsApp</span>
-            </button>
-            <p class="wishes-form__note" id="wishesNote">
-              Opens a prefilled WhatsApp message to Amit Garg. Nothing is stored on this website.
-            </p>
-          </form>
-
-          <!-- Warm Thank-You State -->
-          <div id="wishesThanks" class="wishes-thanks" role="status" aria-live="polite" hidden>
-            <div class="wishes-thanks__icon" aria-hidden="true">
-              <svg><use href="#icon-check" /></svg>
-            </div>
-            <h3 class="wishes-thanks__title">Thank you for your blessings</h3>
-            <p class="wishes-thanks__text" id="wishesThanksText">
-              Your warm wishes for Ayushi &amp; Aman are ready to send on WhatsApp.
-            </p>
-            <div class="wishes-thanks__actions">
-              <a
-                id="wishesReopenLink"
-                class="btn btn--gold"
-                href="https://wa.me/919899196991"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg aria-hidden="true"><use href="#icon-whatsapp" /></svg>
-                <span>Open WhatsApp</span>
-              </a>
-              <button type="button" id="wishesAgainBtn" class="btn btn--ghost">
-                <span>Write Another Note</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. R.S.V.P. / CONTACT -->
-    <section id="contact" class="section contact" aria-label="RSVP and Contact">
-      <div class="container narrow">
-        <p class="eyebrow reveal">R.S.V.P. / Contact</p>
-        <h2 class="section-heading reveal" style="--delay: 80ms">We’d Love to Hear From You</h2>
-
-        <div class="contact__grid" id="contactGrid">
-          <!-- Amit Garg -->
-          <article class="glass-card contact-card reveal" style="--delay: 120ms">
-            <h3 class="contact-card__name">Amit Garg</h3>
-            <p class="contact-card__phone">9899196991</p>
-            <div class="contact-card__actions">
-              <a class="btn btn--ghost" href="tel:+919899196991" aria-label="Call Amit Garg at 9899196991">
-                <svg aria-hidden="true"><use href="#icon-contact" /></svg>
-                <span>Call</span>
-              </a>
-              <a
-                class="btn btn--gold"
-                href="https://wa.me/919899196991"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp Amit Garg at 9899196991"
-              >
-                <svg aria-hidden="true"><use href="#icon-whatsapp" /></svg>
-                <span>WhatsApp</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- Sumit Garg -->
-          <article class="glass-card contact-card reveal" style="--delay: 200ms">
-            <h3 class="contact-card__name">Sumit Garg</h3>
-            <p class="contact-card__phone">9811190119</p>
-            <div class="contact-card__actions">
-              <a class="btn btn--ghost" href="tel:+919811190119" aria-label="Call Sumit Garg at 9811190119">
-                <svg aria-hidden="true"><use href="#icon-contact" /></svg>
-                <span>Call</span>
-              </a>
-              <a
-                class="btn btn--gold"
-                href="https://wa.me/919811190119"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp Sumit Garg at 9811190119"
-              >
-                <svg aria-hidden="true"><use href="#icon-whatsapp" /></svg>
-                <span>WhatsApp</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. CLOSING -->
-    <footer class="section closing" aria-label="Closing gratitude">
-      <div class="container narrow">
-        <div class="closing__monogram reveal">
-          <svg aria-hidden="true"><use href="#icon-monogram" /></svg>
-        </div>
-        <div class="ornament ornament--compact reveal" style="--delay: 80ms" aria-hidden="true">
-          <span></span><i></i><span></span>
-        </div>
-        <p class="closing__text reveal" style="--delay: 140ms">
-          With love and gratitude, the Garg &amp; Aggarwal families
-        </p>
-
-        <div class="closing__footer reveal" style="--delay: 220ms">
-          <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top">
-            <svg aria-hidden="true"><use href="#icon-arrow-up" /></svg>
-            <span>Back to top</span>
+        <div class="btns rv">
+          <a
+            class="btn pri"
+            id="vMap"
+            href="https://www.google.com/maps/dir/?api=1&destination=Seven+Seas+Hotel,+12+Mangalam+Place,+Sector+3,+Rohini,+New+Delhi+110085"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+            Get Directions
+          </a>
+          <button type="button" class="btn ghost" id="copyAddrBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>
+            Copy Address
           </button>
+        </div>
+      </section>
 
-          <!-- Subtle one-tap palette preview (Wine / Sage-Emerald engagement look) -->
-          <div class="theme-switch" role="group" aria-label="Colour theme">
-            <button type="button" class="theme-switch__btn" data-theme-option="wine" aria-pressed="true" title="Deep Wine theme">
-              <span class="theme-switch__swatch theme-switch__swatch--wine" aria-hidden="true"></span>
-              <span>Wine</span>
-            </button>
-            <button type="button" class="theme-switch__btn" data-theme-option="emerald" aria-pressed="false" title="Sage Emerald theme">
-              <span class="theme-switch__swatch theme-switch__swatch--emerald" aria-hidden="true"></span>
-              <span>Emerald</span>
+      <!-- 7. WISHES & BLESSINGS (Message box only — no guest count / attendance / plus-ones) -->
+      <section class="sec" id="sWishes" aria-label="Wishes and Blessings">
+        <div class="kicker rv">Wishes &amp; Blessings</div>
+        <h2 class="h2 rv">Send Your Warm Wishes</h2>
+        <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
+        <p class="sub rv">Your blessings and love mean the world to Ayushi &amp; Aman.</p>
+
+        <form class="wishf rv" id="wishForm" novalidate>
+          <label for="wName">Name <span style="font-weight:400">(optional)</span></label>
+          <input id="wName" name="name" maxlength="80" placeholder="Your name or family" autocomplete="name" />
+
+          <label for="wText">Message</label>
+          <textarea id="wText" name="message" rows="4" maxlength="800" required placeholder="Write your wishes and blessings for Ayushi &amp; Aman…"></textarea>
+          <p class="ferr" id="wErr" role="alert" hidden></p>
+
+          <div class="btns" style="margin-top:18px">
+            <button type="submit" class="btn wa" id="wishSendBtn" style="width:100%">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.6-.4z" /></svg>
+              Send Wishes via WhatsApp
             </button>
           </div>
+          <p class="fnote">Opens a prefilled WhatsApp message to Amit Garg. Nothing is stored on this website.</p>
+        </form>
+
+        <div class="wish-thanks" id="wishThanks" role="status" aria-live="polite" hidden>
+          <div class="wt-icon">✓</div>
+          <h3>Thank you for your blessings</h3>
+          <p>Your warm note for Ayushi &amp; Aman is ready to send on WhatsApp to Amit Garg.</p>
+          <div class="btns">
+            <a class="btn wa" id="wishWaAgain" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+            <button type="button" class="btn ghost" id="wishResetBtn">Write Another</button>
+          </div>
         </div>
+      </section>
+
+      <!-- 8. R.S.V.P. / CONTACT -->
+      <section class="sec" id="sContact" aria-label="RSVP and Contact" style="padding-top:14px">
+        <div class="kicker rv">R.S.V.P. / Contact</div>
+        <h2 class="h2 rv">We’d Love to Hear From You</h2>
+        <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
+
+        <div class="contacts">
+          <article class="contact-card rv">
+            <h3>Amit Garg</h3>
+            <p class="cphone">9899196991</p>
+            <div class="cbtns">
+              <a class="btn ghost sm" href="tel:+919899196991" aria-label="Call Amit Garg at 9899196991">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.8 4.2h3l1.3 4-2 1.8a12.8 12.8 0 0 0 4.9 4.9l1.8-2 4 1.3v3a1.8 1.8 0 0 1-2 1.8C10.7 18.2 5.8 13.3 5 6.2a1.8 1.8 0 0 1 1.8-2Z" /></svg>
+                Call
+              </a>
+              <a class="btn wa sm" href="https://wa.me/919899196991" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Amit Garg at 9899196991">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.6-.4z" /></svg>
+                WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <article class="contact-card rv">
+            <h3>Sumit Garg</h3>
+            <p class="cphone">9811190119</p>
+            <div class="cbtns">
+              <a class="btn ghost sm" href="tel:+919811190119" aria-label="Call Sumit Garg at 9811190119">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.8 4.2h3l1.3 4-2 1.8a12.8 12.8 0 0 0 4.9 4.9l1.8-2 4 1.3v3a1.8 1.8 0 0 1-2 1.8C10.7 18.2 5.8 13.3 5 6.2a1.8 1.8 0 0 1 1.8-2Z" /></svg>
+                Call
+              </a>
+              <a class="btn wa sm" href="https://wa.me/919811190119" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Sumit Garg at 9811190119">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.6-.4z" /></svg>
+                WhatsApp
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 9. CLOSING -->
+      <svg class="scallop up" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <footer class="closing" aria-label="Closing gratitude">
+        <div class="jaali" aria-hidden="true"></div>
+        <div class="closing-mono rv" aria-hidden="true">
+          <svg><use href="#aa-mono" /></svg>
+        </div>
+        <p class="line gold rv">With love and gratitude,<br />the Garg &amp; Aggarwal families</p>
+        <div class="sig rv">Ayushi &amp; Aman · 27 · 01 · 2027</div>
+
+        <div class="closing-actions rv">
+          <button type="button" class="top-link" id="backTopBtn">↑ Back to top</button>
+          <div class="theme-pills" role="group" aria-label="Choose theme">
+            <button type="button" data-theme-set="rani" aria-pressed="true"><i class="sw-rani"></i>Rani</button>
+            <button type="button" data-theme-set="emerald" aria-pressed="false"><i class="sw-emerald"></i>Panna</button>
+            <button type="button" data-theme-set="ivory" aria-pressed="false"><i class="sw-ivory"></i>Ivory</button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Floating Glass Navigation Dock -->
+    <nav class="dock" id="dock" aria-label="Quick navigation" hidden>
+      <a href="#home" data-sec="home" class="on">Home</a>
+      <a href="#sFamilies" data-sec="sFamilies">Families</a>
+      <a href="#sDay" data-sec="sDay">Programme</a>
+      <a href="#sVenue" data-sec="sVenue">Venue</a>
+      <a href="#sWishes" data-sec="sWishes">Wishes</a>
+      <a href="#sContact" data-sec="sContact">Contact</a>
+    </nav>
+
+    <!-- OPENING FILM INTERLUDE -->
+    <section id="film" hidden aria-label="Opening wedding film">
+      <video id="filmv" playsinline webkit-playsinline preload="auto" poster="assets/film_poster.jpg" src="assets/film.mp4"></video>
+      <div class="shade"></div>
+      <p class="cap" id="cap1">With the blessings of Almighty &amp; our Elders</p>
+      <p class="cap" id="cap2">Ayushi weds Aman · 27 January 2027</p>
+      <button type="button" class="pill" id="skip">Skip ›</button>
+      <button type="button" class="pill" id="unmute" hidden>🔊 Tap for sound</button>
+      <button type="button" class="btn goldb" id="next" hidden>Open Card ›</button>
+    </section>
+
+    <!-- OPENING DOORS & GOLDEN SEAL -->
+    <section id="cover" class="ready" aria-label="Wedding invitation doors">
+      <div class="stage">
+        <div class="light"></div>
+        <div class="door l"></div>
+        <div class="door r"></div>
       </div>
-    </footer>
-  </main>
+      <div class="cover-ui">
+        <div class="cartouche">
+          <div class="c-bless">With the blessings of Almighty &amp; our Elders</div>
+          <div class="c-title deva" lang="hi">शुभ विवाह</div>
+          <div class="c-names"><span>Ayushi</span><em>&amp;</em><span>Aman</span></div>
+          <div class="c-for">27 · 01 · 2027</div>
+        </div>
+        <button type="button" id="seal" aria-label="Tap the seal to open the wedding invitation">
+          <img src="assets/ganesh.webp" alt="" />
+        </button>
+        <div class="tap-hint"><i></i>Tap the seal to open</div>
+      </div>
+    </section>
 
-  <!-- Live Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <!-- Gold spark & petal canvas (bursts on seal open & scratch reveal) -->
+    <canvas id="petals" aria-hidden="true"></canvas>
 
-  <script src="config.js" defer></script>
-  <script src="script.js" defer></script>
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="config.js?v=3" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>
