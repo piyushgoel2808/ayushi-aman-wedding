@@ -30,7 +30,7 @@
 
   <!-- Preload opening door artwork & couple poster -->
   <link rel="preload" as="image" href="assets/doors_rani.webp" />
-  <link rel="preload" as="image" href="assets/couple-poster.jpg" />
+  <link rel="preload" as="image" href="assets/couple-poster.jpg?v=6" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/og-image.jpg" />
 
@@ -42,7 +42,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Reusable SVG defs & symbols (defined once) -->
@@ -103,15 +103,15 @@
 
       <!-- 1. CURTAIN REVEAL + AYUSHI & AMAN VIDEO -->
       <section class="reveal" id="reveal" aria-label="Ayushi and Aman wedding animation">
-        <img class="still" src="assets/couple-poster.jpg" alt="Ayushi and Aman smiling under a marigold jharokha arch" />
+        <img class="still" src="assets/couple-poster.jpg?v=6" alt="Ayushi and Aman smiling under a marigold jharokha arch" />
         <video
           id="coupleVideo"
           playsinline
           webkit-playsinline
           loop
           preload="auto"
-          poster="assets/couple-poster.jpg"
-          src="assets/couple-reveal.mp4"
+          poster="assets/couple-poster.jpg?v=6"
+          src="assets/couple-reveal.mp4?v=6"
         ></video>
         <div class="cur l" aria-hidden="true"></div>
         <div class="cur r" aria-hidden="true"></div>
@@ -289,8 +289,7 @@
 
       <!-- 7. CONTACT (Call-only; no RSVP, no wishes, no forms) -->
       <section class="sec" id="sContact" aria-label="Contact" style="padding-top:14px">
-        <div class="kicker rv">Contact</div>
-        <h2 class="h2 rv">For Any Assistance</h2>
+        <h2 class="h2 rv">Contact</h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
         <div class="contacts">
@@ -371,7 +370,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="config.js?v=5" defer></script>
-  <script src="script.js?v=5" defer></script>
+  <script src="config.js?v=6" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>
