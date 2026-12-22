@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>OG Card — Ayushi &amp; Aman</title>
+  <title>OG Share Card — Ayushi &amp; Aman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      background: #240612;
-      color: #f8f1e6;
-      font-family: "Jost", sans-serif;
+      background: #3B0A1D;
+      color: #FFF7EA;
+      font-family: "Cormorant Garamond", Georgia, serif;
     }
     .canvas {
       position: relative;
@@ -24,136 +24,89 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(ellipse 75% 70% at 50% 42%, #591430 0%, #3b0a1d 52%, #220510 100%);
-      padding: 46px;
+      background: radial-gradient(ellipse 75% 70% at 50% 42%, #5A1230 0%, #3B0A1D 68%);
+      padding: 48px;
       text-align: center;
     }
-    .frame-outer {
+    .frame {
       position: absolute;
-      inset: 26px;
-      border: 1px solid rgba(217, 181, 108, 0.42);
-      border-radius: 6px;
-      pointer-events: none;
-    }
-    .frame-inner {
-      position: absolute;
-      inset: 36px;
-      border: 1px solid rgba(217, 181, 108, 0.18);
-      border-radius: 4px;
-      pointer-events: none;
-    }
-    .arch {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 720px;
-      height: 550px;
-      transform: translate(-50%, -50%);
-      opacity: 0.16;
+      inset: 28px;
+      border: 1px solid #E8CD85;
+      outline: 1px solid rgba(232, 205, 133, 0.42);
+      outline-offset: -8px;
       pointer-events: none;
     }
     .monogram {
-      width: 76px;
-      height: 76px;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 2;
+      width: 78px;
+      height: 78px;
+      color: #E8CD85;
+      margin-bottom: 16px;
     }
     .deva {
-      font-family: "Tiro Devanagari Hindi", serif;
-      font-size: 28px;
-      letter-spacing: 0.04em;
-      color: #e8d09f;
+      font-family: "Tiro Devanagari Hindi", Georgia, serif;
+      font-size: 32px;
+      color: #E8CD85;
       margin-bottom: 12px;
-      position: relative;
-      z-index: 2;
     }
     .names {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 88px;
-      font-weight: 500;
+      font-size: 86px;
+      font-weight: 600;
       line-height: 1.02;
-      color: #faf4eb;
-      letter-spacing: 0.015em;
-      position: relative;
-      z-index: 2;
+      color: #FFF7EA;
     }
-    .names .weds {
-      display: inline-block;
+    .names em {
       font-style: italic;
       font-weight: 400;
       font-size: 56px;
-      color: #d9b56c;
+      color: #E8CD85;
       margin: 0 18px;
-      transform: translateY(-6px);
     }
-    .rule {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin: 26px 0 22px;
-      position: relative;
-      z-index: 2;
-    }
-    .rule span {
-      width: 96px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #d9b56c, transparent);
-    }
-    .rule i {
-      width: 7px;
-      height: 7px;
-      border: 1px solid #d9b56c;
-      transform: rotate(45deg);
-      display: block;
+    .orn {
+      width: 220px;
+      height: 16px;
+      margin: 24px 0 20px;
     }
     .date {
-      font-family: "Jost", sans-serif;
+      font-family: "Cinzel", Georgia, serif;
       font-size: 20px;
-      font-weight: 400;
-      letter-spacing: 0.34em;
-      color: #e8d09f;
-      margin-bottom: 12px;
-      position: relative;
-      z-index: 2;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E8CD85;
+      margin-bottom: 10px;
+      font-variant-numeric: lining-nums tabular-nums;
     }
     .venue {
-      font-family: "Jost", sans-serif;
+      font-family: "Cinzel", Georgia, serif;
       font-size: 15px;
-      font-weight: 300;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #d8c9b8;
-      position: relative;
-      z-index: 2;
+      color: #FFF7EA;
     }
   </style>
 </head>
 <body>
   <div class="canvas">
-    <div class="frame-outer"></div>
-    <div class="frame-inner"></div>
-    <svg class="arch" viewBox="0 0 720 550" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M60 540V235C60 120 190 95 360 18C530 95 660 120 660 235V540" stroke="#d9b56c" stroke-width="1.4"/>
-      <path d="M90 540V248C90 144 205 122 360 50C515 122 630 144 630 248V540" stroke="#d9b56c" stroke-width="0.9"/>
-      <circle cx="360" cy="275" r="215" stroke="#d9b56c" stroke-width="0.6" stroke-dasharray="4 10"/>
-    </svg>
-    <svg class="monogram" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="48" cy="48" r="42" stroke="#d9b56c" stroke-width="1.3"/>
-      <circle cx="48" cy="48" r="36" stroke="#d9b56c" stroke-width="0.7" stroke-opacity="0.55"/>
-      <g stroke="#f0d9a8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M27.5 63 39 32 50.5 63"/>
-        <path d="M32 52.5h14"/>
-        <path d="M45.5 63 57 32 68.5 63"/>
-        <path d="M50 52.5h14"/>
+    <div class="frame"></div>
+    <svg class="monogram" viewBox="0 0 96 96" fill="none">
+      <circle cx="48" cy="48" r="42" stroke="#E8CD85" stroke-width="1.4" />
+      <circle cx="48" cy="48" r="36" stroke="#E8CD85" stroke-width="0.7" />
+      <g stroke="#E8CD85" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M27.5 63.5 39 31.5 50.5 63.5" />
+        <path d="M32 52.8h14" />
+        <path d="M45.5 63.5 57 31.5 68.5 63.5" />
+        <path d="M50 52.8h14" />
       </g>
     </svg>
-    <div class="deva">शुभ विवाह</div>
-    <h1 class="names">Ayushi<span class="weds">weds</span>Aman</h1>
-    <div class="rule"><span></span><i></i><span></span></div>
-    <div class="date">27 · 01 · 2027</div>
-    <div class="venue">Seven Seas Hotel · Rohini, New Delhi</div>
+    <p class="deva" lang="hi">शुभ विवाह</p>
+    <h1 class="names">Ayushi<em>weds</em>Aman</h1>
+    <svg class="orn" viewBox="0 0 220 16" fill="none">
+      <line x1="0" y1="8" x2="96" y2="8" stroke="#E8CD85" stroke-width="1" />
+      <path d="M110 2l6 6-6 6-6-6z" stroke="#E8CD85" stroke-width="1.1" />
+      <circle cx="110" cy="8" r="1.8" fill="#E8CD85" />
+      <line x1="124" y1="8" x2="220" y2="8" stroke="#E8CD85" stroke-width="1" />
+    </svg>
+    <p class="date">Wednesday, 27th January 2027</p>
+    <p class="venue">Seven Seas Hotel · Rohini, New Delhi</p>
   </div>
 </body>
 </html>

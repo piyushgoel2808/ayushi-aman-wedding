@@ -1,8 +1,8 @@
 /**
- * Ayushi & Aman — Wedding Invitation (streamlined, zero duplication)
- * Flow: 3D Doors + Seal -> Parting Silk Curtains -> Personalized Couple Video
- *       -> Blessing Hero -> Families -> Auto-Reveal Date & Countdown
- *       -> Diya Timeline -> Venue -> Call-Only Contact -> Closing
+ * Ayushi & Aman — Print-Luxury Digital Wedding Invitation
+ * Hydrates all content from window.INVITE_CONFIG, manages inert cover state,
+ * plays reveal video once & holds last frame, pauses video/audio offscreen,
+ * hides menu during cover & video screen, and runs quiet countdown + calendar.
  */
 (function () {
   "use strict";
@@ -15,45 +15,129 @@
   const card = $("#card");
   const cover = $("#cover");
   const seal = $("#seal");
-  const muteBtn = $("#mute");
   const revealSec = $("#reveal");
   const coupleVideo = $("#coupleVideo");
+  const muteBtn = $("#mute");
   const dock = $("#dock");
   const progressBar = $("#progressBar");
 
   // ------------------------------------------------------------------
-  // 1. STATIC THEME LOCK (deep wine & antique gold)
+  // 1. HYDRATE FROM config.js (single source of truth)
   // ------------------------------------------------------------------
-  document.documentElement.setAttribute("data-theme", "rani");
+  function getByPath(obj, path) {
+    return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), obj);
+  }
 
-  // ------------------------------------------------------------------
-  // 2. SCALLOP DIVIDERS & DIYA LAMPS
-  // ------------------------------------------------------------------
-  (function buildScallops() {
-    let p = "M0 0H400V8";
-    const n = 20;
-    const w = 400 / n;
-    for (let i = n; i > 0; i--) {
-      const x = i * w;
-      p += `Q${x - w / 2} 24 ${x - w} 8`;
+  $$("[data-cfg]").forEach((el) => {
+    const val = getByPath(CFG, el.dataset.cfg);
+    if (typeof val === "string" && val.length > 0) {
+      el.textContent = val;
     }
-    p += "Z";
-    $$(".scallop").forEach((s) => { s.innerHTML = `<path d="${p}"/>`; });
-  })();
+  });
 
-  const DIYA =
-    '<svg class="diya" viewBox="0 0 56 56" aria-hidden="true">' +
-    '<circle class="gl" cx="28" cy="24" r="24" fill="url(#dglow)"/>' +
-    '<path class="fl" d="M28 10c3.6 6 7.2 11 7.2 15.8a7.2 7.2 0 0 1-14.4 0C20.8 21 24.4 16 28 10z" fill="url(#dflame)"/>' +
-    '<path d="M7 33h42c-2 10-10.5 15-21 15S9 43 7 33z" fill="#c4612f"/>' +
-    '<ellipse cx="28" cy="33" rx="21" ry="3.4" fill="#7c3416"/>' +
-    '<path d="M13 39.5c4.4 3.2 9.6 4.4 15 4.4s10.6-1.2 15-4.4" stroke="#f2c38b" stroke-width="1.4" fill="none" opacity=".75"/>' +
-    "</svg>";
+  if (CFG.media) {
+    const poster = $("#couplePoster");
+    if (poster && CFG.media.couplePoster) poster.src = CFG.media.couplePoster;
+    if (coupleVideo && CFG.media.couplePoster) coupleVideo.poster = CFG.media.couplePoster;
+    if (coupleVideo && CFG.media.coupleVideo) coupleVideo.src = CFG.media.coupleVideo;
+    const g = $("#blessingEmblem");
+    if (g && CFG.media.ganesh) g.src = CFG.media.ganesh;
+  }
 
-  $$("#tl li").forEach((li) => li.insertAdjacentHTML("afterbegin", DIYA));
+  // Hydrate Programme items dynamically
+  const progList = $("#programmeList");
+  const PROG_ICONS = ["#prog-arch", "#prog-lotus", "#prog-moon"];
+  if (progList && Array.isArray(CFG.programme) && CFG.programme.length) {
+    progList.replaceChildren();
+    CFG.programme.forEach((item, i) => {
+      const li = document.createElement("li");
+      li.className = "prog-item rv";
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "prog-icon");
+      svg.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", PROG_ICONS[i % PROG_ICONS.length]);
+      svg.appendChild(use);
+      li.appendChild(svg);
+
+      const time = document.createElement("time");
+      time.className = "prog-time";
+      time.textContent = item.time;
+      li.appendChild(time);
+
+      const h3 = document.createElement("h3");
+      h3.className = "prog-title";
+      h3.textContent = item.title;
+      li.appendChild(h3);
+
+      if (item.note) {
+        const p = document.createElement("p");
+        p.className = "prog-note";
+        p.textContent = item.note;
+        li.appendChild(p);
+      }
+      progList.appendChild(li);
+    });
+  }
+
+  // Hydrate Venue map & directions
+  if (CFG.venue) {
+    const mapFrame = $("#venueMap");
+    if (mapFrame && CFG.venue.embedUrl) mapFrame.src = CFG.venue.embedUrl;
+    const dirBtn = $("#directionsBtn");
+    if (dirBtn && CFG.venue.directionsUrl) dirBtn.href = CFG.venue.directionsUrl;
+  }
+
+  // Hydrate Contacts (with optional relation slot)
+  const contactList = $("#contactList");
+  if (contactList && Array.isArray(CFG.contacts) && CFG.contacts.length) {
+    contactList.replaceChildren();
+    CFG.contacts.forEach((person, idx) => {
+      if (idx > 0) {
+        const rule = document.createElement("div");
+        rule.className = "contact-rule";
+        rule.setAttribute("aria-hidden", "true");
+        contactList.appendChild(rule);
+      }
+      const box = document.createElement("div");
+      box.className = "contact-item";
+
+      const name = document.createElement("h3");
+      name.className = "contact-name";
+      name.textContent = person.name;
+      box.appendChild(name);
+
+      if (person.relation) {
+        const rel = document.createElement("p");
+        rel.className = "contact-rel";
+        rel.textContent = person.relation;
+        box.appendChild(rel);
+      }
+
+      const phone = document.createElement("p");
+      phone.className = "contact-phone";
+      phone.textContent = person.phoneDisplay;
+      box.appendChild(phone);
+
+      const a = document.createElement("a");
+      a.className = "btn btn-outline btn-sm";
+      a.href = person.phoneHref;
+      a.setAttribute("aria-label", `Call ${person.name} at ${person.phoneDisplay}`);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "#ico-phone");
+      svg.appendChild(use);
+      a.appendChild(svg);
+      a.appendChild(document.createTextNode("Call"));
+      box.appendChild(a);
+
+      contactList.appendChild(box);
+    });
+  }
 
   // ------------------------------------------------------------------
-  // 3. TOAST
+  // 2. TOAST
   // ------------------------------------------------------------------
   const toastEl = $("#toast");
   let toastT = null;
@@ -65,261 +149,134 @@
   }
 
   // ------------------------------------------------------------------
-  // 4. SPARKS & PETALS CANVAS (bursts on seal open & date auto-reveal)
-  // ------------------------------------------------------------------
-  const pc = $("#petals");
-  const px = pc.getContext("2d");
-  const PCOL = ["#f28c28", "#f6b21a", "#ffcf3f", "#e8590c", "#d6336c", "#f3c3d4", "#e9c46a"];
-  let P = [];
-  let raf = 0;
-
-  function sizePetals() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const app = $("#app");
-    pc.width = Math.floor(app.clientWidth * dpr);
-    pc.height = Math.floor(app.clientHeight * dpr);
-    px.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  sizePetals();
-  window.addEventListener("resize", sizePetals, { passive: true });
-
-  function sparks(x, y, n = 90) {
-    if (RM) return;
-    for (let i = 0; i < n; i++) {
-      const a = Math.random() * 6.283;
-      const sp = 2 + Math.random() * 9.5;
-      P.push({
-        k: 1, x, y,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 1.5,
-        life: 0,
-        ttl: 44 + Math.random() * 52,
-        s: 1.5 + Math.random() * 3,
-        c: Math.random() < 0.65 ? "255,206,110" : "255,247,220"
-      });
-    }
-    P = P.slice(-300);
-    if (!raf) raf = requestAnimationFrame(tickPetals);
-  }
-
-  function burst(x, y, n = 44) {
-    if (RM) return;
-    for (let i = 0; i < n; i++) {
-      const a = Math.random() * 6.283;
-      const sp = 1.8 + Math.random() * 5.2;
-      P.push({
-        k: 0, x, y,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 2.6,
-        r: Math.random() * 6.28,
-        vr: (Math.random() - 0.5) * 0.16,
-        s: 4 + Math.random() * 4.5,
-        c: PCOL[Math.floor(Math.random() * PCOL.length)],
-        life: 0,
-        ttl: 90 + Math.random() * 50
-      });
-    }
-    P = P.slice(-240);
-    if (!raf) raf = requestAnimationFrame(tickPetals);
-  }
-
-  function tickPetals() {
-    const app = $("#app");
-    const W = app.clientWidth;
-    const H = app.clientHeight;
-    px.clearRect(0, 0, W, H);
-    const next = [];
-    for (const p of P) {
-      p.life++;
-      if (p.life >= p.ttl) continue;
-      p.x += p.vx;
-      p.y += p.vy;
-      const a = Math.max(0, 1 - p.life / p.ttl);
-      if (p.k === 1) {
-        p.vx *= 0.96;
-        p.vy = p.vy * 0.96 + 0.08;
-        px.fillStyle = `rgba(${p.c},${a.toFixed(3)})`;
-        px.beginPath();
-        px.arc(p.x, p.y, p.s * (0.4 + 0.6 * a), 0, Math.PI * 2);
-        px.fill();
-      } else {
-        p.vy += 0.085;
-        p.vx *= 0.99;
-        p.r += p.vr;
-        px.save();
-        px.globalAlpha = a;
-        px.translate(p.x, p.y);
-        px.rotate(p.r);
-        px.fillStyle = p.c;
-        px.beginPath();
-        px.ellipse(0, 0, p.s, p.s * 0.56, 0, 0, Math.PI * 2);
-        px.fill();
-        px.restore();
-      }
-      next.push(p);
-    }
-    P = next;
-    if (P.length) {
-      raf = requestAnimationFrame(tickPetals);
-    } else {
-      raf = 0;
-      px.clearRect(0, 0, W, H);
-    }
-  }
-
-  // ------------------------------------------------------------------
-  // 5. VIDEO AUDIO MUTE TOGGLE
+  // 3. SOUND TOGGLE (hidden until opening completes)
   // ------------------------------------------------------------------
   let muted = false;
   function setMute(m) {
     muted = m;
     if (coupleVideo) coupleVideo.muted = m;
     muteBtn.setAttribute("aria-label", m ? "Unmute sound" : "Mute sound");
-    muteBtn.innerHTML = m
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+    muteBtn.innerHTML = `<svg aria-hidden="true"><use href="#${m ? "ico-sound-off" : "ico-sound-on"}" /></svg>`;
   }
   muteBtn.addEventListener("click", () => {
     setMute(!muted);
-    if (!muted && coupleVideo && coupleVideo.paused) {
-      coupleVideo.play().catch(() => {});
-    }
-  });
-
-  // Pause audio when tab is hidden
-  document.addEventListener("visibilitychange", () => {
-    if (!coupleVideo || !opened) return;
-    if (document.hidden) {
-      coupleVideo.pause();
-    } else if (!RM) {
+    if (!muted && coupleVideo && coupleVideo.paused && !coupleVideo.ended && videoInView) {
       coupleVideo.play().catch(() => {});
     }
   });
 
   // ------------------------------------------------------------------
-  // 6. OPENING: SEAL -> 3D DOORS -> PARTING SILK CURTAINS -> VIDEO
+  // 4. OPENING: DOORS OPEN STRAIGHT TO VIDEO (PLAYS ONCE, HOLDS LAST FRAME)
   // ------------------------------------------------------------------
   let opened = false;
+  let videoInView = true;
+  let videoEnded = false;
 
-  function startCoupleReveal() {
-    dock.hidden = false;
+  if (coupleVideo) {
+    coupleVideo.addEventListener("ended", () => {
+      videoEnded = true;
+      coupleVideo.pause();
+    });
+  }
+
+  function finishOpening() {
+    cover.hidden = true;
+    cover.setAttribute("inert", "");
+    card.removeAttribute("inert");
     muteBtn.hidden = false;
-
-    if (RM) {
-      revealSec.classList.add("rm", "open", "on");
-      return;
-    }
-
-    revealSec.classList.add("on");
-    // Start Ayushi & Aman's uploaded video with sound (falls back to muted if browser blocks)
-    if (coupleVideo) {
-      coupleVideo.muted = muted;
-      coupleVideo.currentTime = 0;
-      const p = coupleVideo.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
-          setMute(true);
-          coupleVideo.play().catch(() => {});
-        });
-      }
-    }
-
-    // Smoothly part the silk curtains once the outer doors have swung wide
-    setTimeout(() => {
-      revealSec.classList.add("open");
-    }, 360);
   }
 
   seal.addEventListener("click", () => {
     if (opened) return;
     opened = true;
-    const appRect = $("#app").getBoundingClientRect();
-    const sRect = seal.getBoundingClientRect();
-    sparks(
-      sRect.left - appRect.left + sRect.width / 2,
-      sRect.top - appRect.top + sRect.height / 2,
-      96
-    );
-
     cover.classList.add("break");
+
+    if (RM) {
+      revealSec.classList.add("rm");
+      finishOpening();
+      return;
+    }
+
     setTimeout(() => {
       cover.classList.add("open");
-      startCoupleReveal();
-    }, 260);
-    setTimeout(() => {
-      cover.hidden = true;
-    }, 2150);
+      if (coupleVideo) {
+        coupleVideo.muted = muted;
+        coupleVideo.currentTime = 0;
+        const p = coupleVideo.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            setMute(true);
+            coupleVideo.play().catch(() => {});
+          });
+        }
+      }
+    }, 180);
+
+    setTimeout(finishOpening, 1650);
+  });
+
+  // Pause video & audio when video screen leaves view; hide dock on video screen
+  if ("IntersectionObserver" in window && revealSec) {
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        videoInView = entry.isIntersecting && entry.intersectionRatio > 0.25;
+
+        if (!videoInView && coupleVideo && !coupleVideo.paused) {
+          coupleVideo.pause();
+        } else if (videoInView && opened && !RM && coupleVideo && coupleVideo.paused && !videoEnded) {
+          coupleVideo.play().catch(() => {});
+        }
+
+        // Hide navigation menu while on the video screen or cover
+        dock.hidden = !opened || videoInView;
+      },
+      { root: card, threshold: [0, 0.25, 0.6] }
+    );
+    revObs.observe(revealSec);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!coupleVideo || !opened) return;
+    if (document.hidden) {
+      coupleVideo.pause();
+    } else if (videoInView && !videoEnded && !RM) {
+      coupleVideo.play().catch(() => {});
+    }
   });
 
   // ------------------------------------------------------------------
-  // 7. AUTO-REVEAL DATE CARD & COUNTDOWN (no manual scratching)
+  // 5. QUIET SINGLE-LINE COUNTDOWN (IST +05:30)
   // ------------------------------------------------------------------
-  const dateCard = $("#dateCard");
-  const countBox = $("#count");
-  let dateRevealed = false;
+  const countdownLine = $("#countdownLine");
+  const startISO = (CFG.date && CFG.date.eventStartISO) || "2027-01-27T20:00:00+05:30";
+  const endISO = (CFG.date && CFG.date.eventEndISO) || "2027-01-28T05:30:00+05:30";
+  const targetMs = new Date(startISO).getTime();
 
-  function autoRevealDate() {
-    if (dateRevealed) return;
-    dateRevealed = true;
-    dateCard.classList.add("revealed");
-    countBox.classList.add("on");
-    const appRect = $("#app").getBoundingClientRect();
-    const dRect = dateCard.getBoundingClientRect();
-    if (dRect.width > 0 && dRect.bottom > appRect.top && dRect.top < appRect.bottom) {
-      burst(
-        dRect.left - appRect.left + dRect.width / 2,
-        dRect.top - appRect.top + dRect.height / 2,
-        42
-      );
-    }
-  }
-
-  if (RM || !("IntersectionObserver" in window)) {
-    autoRevealDate();
-  } else {
-    const dateObs = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          dateObs.disconnect();
-          setTimeout(autoRevealDate, 220);
-        }
-      },
-      { root: card, threshold: 0.35 }
-    );
-    dateObs.observe(dateCard);
-  }
-
-  // ------------------------------------------------------------------
-  // 8. LIVE COUNTDOWN (27 Jan 2027, 8:00 PM IST)
-  // ------------------------------------------------------------------
-  const targetMs = new Date(CFG.eventStartISO || "2027-01-27T20:00:00+05:30").getTime();
-  const cD = $("#cD");
-  const cH = $("#cH");
-  const cM = $("#cM");
-  const cS = $("#cS");
-  const countCap = $("#countCap");
-  const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
-
-  function tickCountdown() {
+  function updateCountdown() {
+    if (!countdownLine) return;
     const diff = targetMs - Date.now();
     if (diff <= 0) {
-      cD.textContent = "00"; cH.textContent = "00"; cM.textContent = "00"; cS.textContent = "00";
-      if (countCap) countCap.textContent = "Celebrating Ayushi & Aman together";
+      countdownLine.textContent = "Celebrating together today";
       return;
     }
-    const sec = Math.floor(diff / 1000);
-    cD.textContent = pad(Math.floor(sec / 86400));
-    cH.textContent = pad(Math.floor((sec % 86400) / 3600));
-    cM.textContent = pad(Math.floor((sec % 3600) / 60));
-    cS.textContent = pad(sec % 60);
+    const totalMin = Math.floor(diff / 60000);
+    const days = Math.floor(totalMin / 1440);
+    const hours = Math.floor((totalMin % 1440) / 60);
+    const mins = totalMin % 60;
+    const dLabel = days === 1 ? "day" : "days";
+    const hLabel = hours === 1 ? "hour" : "hours";
+    const mLabel = mins === 1 ? "minute" : "minutes";
+    countdownLine.textContent = `${days} ${dLabel} · ${hours} ${hLabel} · ${mins} ${mLabel} to go`;
   }
-  tickCountdown();
-  setInterval(tickCountdown, 1000);
+  updateCountdown();
+  setInterval(updateCountdown, 30000);
 
   // ------------------------------------------------------------------
-  // 9. GOOGLE CALENDAR + .ICS DOWNLOAD
+  // 6. GOOGLE CALENDAR & PHONE CALENDAR (.ics)
   // ------------------------------------------------------------------
-  function toICSDateUTC(iso) {
+  const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+  function toICSUTC(iso) {
     const d = new Date(iso);
     return (
       d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) +
@@ -330,11 +287,11 @@
   const calDetails = (CFG.calendar && CFG.calendar.details) || "Ayushi & Aman Wedding";
   const calLoc = (CFG.venue && CFG.venue.fullText) ||
     "Seven Seas Hotel, 12, Mangalam Place, Sector 3, Rohini, New Delhi – 110085";
-  const sUTC = toICSDateUTC(CFG.eventStartISO || "2027-01-27T20:00:00+05:30");
-  const eUTC = toICSDateUTC(CFG.eventEndISO || "2027-01-28T05:30:00+05:30");
+  const sUTC = toICSUTC(startISO);
+  const eUTC = toICSUTC(endISO);
 
-  const vCal = $("#vCal");
-  if (vCal) {
+  const googleCalBtn = $("#googleCalBtn");
+  if (googleCalBtn) {
     const qp = new URLSearchParams({
       action: "TEMPLATE",
       text: calTitle,
@@ -343,10 +300,10 @@
       location: calLoc,
       details: calDetails
     });
-    vCal.href = `https://calendar.google.com/calendar/render?${qp.toString()}`;
+    googleCalBtn.href = `https://calendar.google.com/calendar/render?${qp.toString()}`;
   }
 
-  $("#icsBtn").addEventListener("click", () => {
+  $("#phoneCalBtn").addEventListener("click", () => {
     const esc = (s) =>
       String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
     const ics = [
@@ -355,7 +312,7 @@
       "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
       "BEGIN:VEVENT",
       `UID:ayushi-aman-wedding-${sUTC}@invite`,
-      `DTSTAMP:${toICSDateUTC(new Date().toISOString())}`,
+      `DTSTAMP:${toICSUTC(new Date().toISOString())}`,
       `DTSTART:${sUTC}`, `DTEND:${eUTC}`,
       `SUMMARY:${esc(calTitle)}`,
       `LOCATION:${esc(calLoc)}`,
@@ -376,7 +333,7 @@
   });
 
   // ------------------------------------------------------------------
-  // 10. COPY ADDRESS
+  // 7. COPY ADDRESS
   // ------------------------------------------------------------------
   $("#copyAddrBtn").addEventListener("click", async () => {
     try {
@@ -399,7 +356,7 @@
   });
 
   // ------------------------------------------------------------------
-  // 11. SCROLL REVEAL, DIYA LIGHTING, PROGRESS BAR & AUTO-HIDING DOCK
+  // 8. SCROLL REVEAL, PROGRESS BAR & ACTIVE DOCK LINK
   // ------------------------------------------------------------------
   const rvs = $$(".rv");
   if (RM || !("IntersectionObserver" in window)) {
@@ -414,53 +371,29 @@
           }
         });
       },
-      { root: card, threshold: 0.12 }
+      { root: card, threshold: 0.1 }
     );
     rvs.forEach((el) => obs.observe(el));
   }
 
-  const tlItems = $$("#tl li");
-  const tlFill = $("#tlFill");
-  const tlw = $(".tlw");
   const dockLinks = $$(".dock a");
   const sections = dockLinks.map((a) => $("#" + a.dataset.sec)).filter(Boolean);
-  let lastY = 0;
 
-  function onCardScroll() {
+  function onScroll() {
     const y = card.scrollTop;
     const maxY = Math.max(1, card.scrollHeight - card.clientHeight);
     progressBar.style.transform = `scaleX(${Math.min(1, y / maxY).toFixed(4)})`;
 
-    if (tlw && tlFill) {
-      const cRect = card.getBoundingClientRect();
-      const tRect = tlw.getBoundingClientRect();
-      const lineMid = cRect.top + cRect.height * 0.72;
-      const pct = Math.max(0, Math.min(1, (lineMid - tRect.top) / Math.max(1, tRect.height)));
-      tlFill.style.height = (pct * 100).toFixed(1) + "%";
-      tlItems.forEach((li) => {
-        const lr = li.getBoundingClientRect();
-        li.classList.toggle("lit", lr.top < lineMid + 10);
-      });
-    }
-
-    const dy = y - lastY;
-    if (y < 80 || dy < -6) {
-      dock.classList.remove("hide");
-    } else if (dy > 10) {
-      dock.classList.add("hide");
-    }
-    lastY = y;
-
     let activeId = "home";
-    const cTop = card.getBoundingClientRect().top + card.clientHeight * 0.35;
+    const mid = card.getBoundingClientRect().top + card.clientHeight * 0.35;
     for (const sec of sections) {
-      if (sec.getBoundingClientRect().top <= cTop) activeId = sec.id;
+      if (sec.getBoundingClientRect().top <= mid) activeId = sec.id;
     }
     dockLinks.forEach((a) => a.classList.toggle("on", a.dataset.sec === activeId));
   }
 
-  card.addEventListener("scroll", onCardScroll, { passive: true });
-  onCardScroll();
+  card.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   $("#backTopBtn").addEventListener("click", () => {
     card.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
