@@ -1,8 +1,8 @@
 /**
- * Ayushi & Aman — Wedding Invitation (exact reference experience)
- * Doors -> Gold Seal Spark Burst -> Film -> Curtain Reveal -> Looping Couple
- * -> Hero -> Families -> Scratch Date & Countdown -> Diya Timeline
- * -> Venue -> Wishes (WhatsApp) -> Contact -> Closing + Rani/Panna/Ivory
+ * Ayushi & Aman — Wedding Invitation (streamlined, zero duplication)
+ * Flow: 3D Doors + Seal -> Parting Silk Curtains -> Personalized Couple Video
+ *       -> Blessing Hero -> Families -> Auto-Reveal Date & Countdown
+ *       -> Diya Timeline -> Venue -> Call-Only Contact -> Closing
  */
 (function () {
   "use strict";
@@ -15,17 +15,9 @@
   const card = $("#card");
   const cover = $("#cover");
   const seal = $("#seal");
-  const film = $("#film");
-  const filmv = $("#filmv");
-  const cap1 = $("#cap1");
-  const cap2 = $("#cap2");
-  const skipBtn = $("#skip");
-  const unmuteBtn = $("#unmute");
-  const nextBtn = $("#next");
   const muteBtn = $("#mute");
   const revealSec = $("#reveal");
-  const rvA = $("#rvA");
-  const rvB = $("#rvB");
+  const coupleVideo = $("#coupleVideo");
   const dock = $("#dock");
   const progressBar = $("#progressBar");
 
@@ -86,11 +78,11 @@
     toastEl.textContent = msg;
     toastEl.classList.add("on");
     clearTimeout(toastT);
-    toastT = setTimeout(() => toastEl.classList.remove("on"), 2300);
+    toastT = setTimeout(() => toastEl.classList.remove("on"), 2200);
   }
 
   // ------------------------------------------------------------------
-  // 4. SPARKS & PETALS CANVAS (bursts on seal open & scratch reveal)
+  // 4. SPARKS & PETALS CANVAS (bursts on seal open & date auto-reveal)
   // ------------------------------------------------------------------
   const pc = $("#petals");
   const px = pc.getContext("2d");
@@ -108,31 +100,13 @@
   sizePetals();
   window.addEventListener("resize", sizePetals, { passive: true });
 
-  function petal(x, y, vx, vy) {
-    return {
-      k: 0,
-      x,
-      y,
-      vx,
-      vy,
-      r: Math.random() * 6.28,
-      vr: (Math.random() - 0.5) * 0.16,
-      s: 4 + Math.random() * 4.5,
-      c: PCOL[Math.floor(Math.random() * PCOL.length)],
-      life: 0,
-      ttl: 95 + Math.random() * 60
-    };
-  }
-
   function sparks(x, y, n = 90) {
     if (RM) return;
     for (let i = 0; i < n; i++) {
       const a = Math.random() * 6.283;
       const sp = 2 + Math.random() * 9.5;
       P.push({
-        k: 1,
-        x,
-        y,
+        k: 1, x, y,
         vx: Math.cos(a) * sp,
         vy: Math.sin(a) * sp - 1.5,
         life: 0,
@@ -141,22 +115,28 @@
         c: Math.random() < 0.65 ? "255,206,110" : "255,247,220"
       });
     }
-    P = P.slice(-340);
-    runPetals();
+    P = P.slice(-300);
+    if (!raf) raf = requestAnimationFrame(tickPetals);
   }
 
-  function burst(x, y, n = 56) {
+  function burst(x, y, n = 44) {
     if (RM) return;
     for (let i = 0; i < n; i++) {
       const a = Math.random() * 6.283;
-      const sp = 2 + Math.random() * 5.6;
-      P.push(petal(x, y, Math.cos(a) * sp, Math.sin(a) * sp - 3));
+      const sp = 1.8 + Math.random() * 5.2;
+      P.push({
+        k: 0, x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 2.6,
+        r: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 0.16,
+        s: 4 + Math.random() * 4.5,
+        c: PCOL[Math.floor(Math.random() * PCOL.length)],
+        life: 0,
+        ttl: 90 + Math.random() * 50
+      });
     }
-    P = P.slice(-260);
-    runPetals();
-  }
-
-  function runPetals() {
+    P = P.slice(-240);
     if (!raf) raf = requestAnimationFrame(tickPetals);
   }
 
@@ -171,10 +151,10 @@
       if (p.life >= p.ttl) continue;
       p.x += p.vx;
       p.y += p.vy;
+      const a = Math.max(0, 1 - p.life / p.ttl);
       if (p.k === 1) {
         p.vx *= 0.96;
         p.vy = p.vy * 0.96 + 0.08;
-        const a = Math.max(0, 1 - p.life / p.ttl);
         px.fillStyle = `rgba(${p.c},${a.toFixed(3)})`;
         px.beginPath();
         px.arc(p.x, p.y, p.s * (0.4 + 0.6 * a), 0, Math.PI * 2);
@@ -183,7 +163,6 @@
         p.vy += 0.085;
         p.vx *= 0.99;
         p.r += p.vr;
-        const a = Math.max(0, 1 - p.life / p.ttl);
         px.save();
         px.globalAlpha = a;
         px.translate(p.x, p.y);
@@ -206,110 +185,83 @@
   }
 
   // ------------------------------------------------------------------
-  // 5. MUTE / AUDIO TOGGLE
+  // 5. VIDEO AUDIO MUTE TOGGLE
   // ------------------------------------------------------------------
   let muted = false;
   function setMute(m) {
     muted = m;
-    if (filmv) filmv.muted = m;
+    if (coupleVideo) coupleVideo.muted = m;
     muteBtn.setAttribute("aria-label", m ? "Unmute sound" : "Mute sound");
     muteBtn.innerHTML = m
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
   }
-  muteBtn.addEventListener("click", () => setMute(!muted));
+  muteBtn.addEventListener("click", () => {
+    setMute(!muted);
+    if (!muted && coupleVideo && coupleVideo.paused) {
+      coupleVideo.play().catch(() => {});
+    }
+  });
+
+  // Pause audio when tab is hidden
+  document.addEventListener("visibilitychange", () => {
+    if (!coupleVideo || !opened) return;
+    if (document.hidden) {
+      coupleVideo.pause();
+    } else if (!RM) {
+      coupleVideo.play().catch(() => {});
+    }
+  });
 
   // ------------------------------------------------------------------
-  // 6. OPENING SEQUENCE: SEAL -> 3D DOORS -> FILM -> CURTAIN REVEAL
+  // 6. OPENING: SEAL -> 3D DOORS -> PARTING SILK CURTAINS -> VIDEO
   // ------------------------------------------------------------------
   let opened = false;
-  let cardShown = false;
 
-  function showCardReveal() {
-    if (cardShown) return;
-    cardShown = true;
-    film.classList.add("out");
-    setTimeout(() => {
-      film.hidden = true;
-      filmv.pause();
-    }, 700);
+  function startCoupleReveal() {
     dock.hidden = false;
+    muteBtn.hidden = false;
 
     if (RM) {
-      revealSec.classList.add("rm", "on");
+      revealSec.classList.add("rm", "open", "on");
       return;
     }
 
     revealSec.classList.add("on");
-    // Play parting silk curtains video -> crossfade smoothly into looping couple video
-    rvA.currentTime = 0;
-    const p = rvA.play();
-    const goLoop = () => {
-      revealSec.classList.add("looping");
-      rvB.play().catch(() => {});
-    };
-    rvA.addEventListener("ended", goLoop, { once: true });
-    rvA.addEventListener("error", () => {
-      revealSec.classList.add("photo");
-      requestAnimationFrame(() => revealSec.classList.add("open"));
-    }, { once: true });
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        revealSec.classList.add("rm");
-      });
-    }
-    // Safety fallback so looping video always starts
-    setTimeout(goLoop, 5400);
-  }
-
-  function startFilm() {
-    if (RM) {
-      showCardReveal();
-      return;
-    }
-    film.hidden = false;
-    muteBtn.hidden = false;
-    cap1.classList.add("on");
-    setTimeout(() => {
-      cap1.classList.remove("on");
-      cap2.classList.add("on");
-    }, 4200);
-
-    filmv.muted = muted;
-    filmv.currentTime = 0;
-    const playPromise = filmv.play();
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {
-        // Fallback: autoplay with sound blocked -> play muted with tap-for-sound button
-        filmv.muted = true;
-        unmuteBtn.hidden = false;
-        filmv.play().catch(() => {
-          nextBtn.hidden = false;
+    // Start Ayushi & Aman's uploaded video with sound (falls back to muted if browser blocks)
+    if (coupleVideo) {
+      coupleVideo.muted = muted;
+      coupleVideo.currentTime = 0;
+      const p = coupleVideo.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          setMute(true);
+          coupleVideo.play().catch(() => {});
         });
-      });
+      }
     }
-    filmv.addEventListener("ended", showCardReveal, { once: true });
-  }
 
-  unmuteBtn.addEventListener("click", () => {
-    setMute(false);
-    unmuteBtn.hidden = true;
-    filmv.play().catch(() => {});
-  });
-  skipBtn.addEventListener("click", showCardReveal);
-  nextBtn.addEventListener("click", showCardReveal);
+    // Smoothly part the silk curtains once the outer doors have swung wide
+    setTimeout(() => {
+      revealSec.classList.add("open");
+    }, 360);
+  }
 
   seal.addEventListener("click", () => {
     if (opened) return;
     opened = true;
     const appRect = $("#app").getBoundingClientRect();
     const sRect = seal.getBoundingClientRect();
-    sparks(sRect.left - appRect.left + sRect.width / 2, sRect.top - appRect.top + sRect.height / 2, 100);
+    sparks(
+      sRect.left - appRect.left + sRect.width / 2,
+      sRect.top - appRect.top + sRect.height / 2,
+      96
+    );
 
     cover.classList.add("break");
     setTimeout(() => {
       cover.classList.add("open");
-      startFilm();
+      startCoupleReveal();
     }, 260);
     setTimeout(() => {
       cover.hidden = true;
@@ -317,114 +269,42 @@
   });
 
   // ------------------------------------------------------------------
-  // 7. SCRATCH-TO-REVEAL DATE CANVAS (touch, mouse, tap & keyboard)
+  // 7. AUTO-REVEAL DATE CARD & COUNTDOWN (no manual scratching)
   // ------------------------------------------------------------------
-  const scratchBox = $("#scratch");
-  const scv = $("#scv");
+  const dateCard = $("#dateCard");
   const countBox = $("#count");
-  const dHint = $("#dHint");
-  let scratchDone = false;
+  let dateRevealed = false;
 
-  function drawGoldFoil() {
-    const rect = scratchBox.getBoundingClientRect();
-    const w = Math.max(240, rect.width || 300);
-    const h = Math.max(180, rect.height || 226);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    scv.width = Math.floor(w * dpr);
-    scv.height = Math.floor(h * dpr);
-    const ctx = scv.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, "#a97723");
-    g.addColorStop(0.28, "#f3da91");
-    g.addColorStop(0.55, "#c48f32");
-    g.addColorStop(0.8, "#f7e6b2");
-    g.addColorStop(1, "#9c6d1f");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle metallic grain
-    for (let i = 0; i < 160; i++) {
-      ctx.fillStyle = `rgba(255,255,255,${(Math.random() * 0.14).toFixed(2)})`;
-      ctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
-    }
-
-    // Inner border
-    ctx.strokeStyle = "rgba(85,50,8,.38)";
-    ctx.lineWidth = 1.2;
-    ctx.strokeRect(10, 10, w - 20, h - 20);
-
-    // Prompt text
-    ctx.fillStyle = "#4d2c07";
-    ctx.textAlign = "center";
-    ctx.font = "italic 600 18px 'Cormorant Garamond', Georgia, serif";
-    ctx.fillText("✦  Shubh Tareekh  ✦", w / 2, h / 2 - 12);
-    ctx.font = "600 12.5px Cinzel, serif";
-    ctx.fillText("SCRATCH TO REVEAL", w / 2, h / 2 + 16);
-    ctx.font = "500 11px Inter, sans-serif";
-    ctx.fillStyle = "rgba(77,44,7,.78)";
-    ctx.fillText("(or tap / press Enter)", w / 2, h / 2 + 38);
-  }
-
-  function finishScratch() {
-    if (scratchDone) return;
-    scratchDone = true;
-    scratchBox.classList.add("done");
+  function autoRevealDate() {
+    if (dateRevealed) return;
+    dateRevealed = true;
+    dateCard.classList.add("revealed");
     countBox.classList.add("on");
-    if (dHint) dHint.textContent = "We look forward to celebrating with you";
     const appRect = $("#app").getBoundingClientRect();
-    const bRect = scratchBox.getBoundingClientRect();
-    burst(bRect.left - appRect.left + bRect.width / 2, bRect.top - appRect.top + bRect.height / 2, 52);
+    const dRect = dateCard.getBoundingClientRect();
+    if (dRect.width > 0 && dRect.bottom > appRect.top && dRect.top < appRect.bottom) {
+      burst(
+        dRect.left - appRect.left + dRect.width / 2,
+        dRect.top - appRect.top + dRect.height / 2,
+        42
+      );
+    }
   }
 
-  drawGoldFoil();
-  let scratching = false;
-  let scratchedPts = 0;
-
-  function scratchAt(e) {
-    if (scratchDone) return;
-    const rect = scv.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const ctx = scv.getContext("2d");
-    ctx.save();
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.beginPath();
-    ctx.arc(x, y, 24, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    scratchedPts++;
-    if (scratchedPts >= 22) finishScratch();
+  if (RM || !("IntersectionObserver" in window)) {
+    autoRevealDate();
+  } else {
+    const dateObs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          dateObs.disconnect();
+          setTimeout(autoRevealDate, 220);
+        }
+      },
+      { root: card, threshold: 0.35 }
+    );
+    dateObs.observe(dateCard);
   }
-
-  let downAt = null;
-  scv.addEventListener("pointerdown", (e) => {
-    if (scratchDone) return;
-    scratching = true;
-    downAt = { x: e.clientX, y: e.clientY };
-    try { scv.setPointerCapture(e.pointerId); } catch (_) {}
-    scratchAt(e);
-  });
-  scv.addEventListener("pointermove", (e) => {
-    if (scratching) scratchAt(e);
-  });
-  scv.addEventListener("pointerup", (e) => {
-    if (!scratching) return;
-    scratching = false;
-    // Quick tap reveals cleanly as fallback
-    if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 10) {
-      finishScratch();
-    }
-  });
-  scv.addEventListener("pointercancel", () => { scratching = false; });
-
-  scratchBox.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      finishScratch();
-    }
-  });
 
   // ------------------------------------------------------------------
   // 8. LIVE COUNTDOWN (27 Jan 2027, 8:00 PM IST)
@@ -465,7 +345,8 @@
   }
   const calTitle = (CFG.calendar && CFG.calendar.title) || "Wedding of Ayushi & Aman";
   const calDetails = (CFG.calendar && CFG.calendar.details) || "Ayushi & Aman Wedding";
-  const calLoc = (CFG.venue && CFG.venue.fullText) || "Seven Seas Hotel, 12, Mangalam Place, Sector 3, Rohini, New Delhi – 110085";
+  const calLoc = (CFG.venue && CFG.venue.fullText) ||
+    "Seven Seas Hotel, 12, Mangalam Place, Sector 3, Rohini, New Delhi – 110085";
   const sUTC = toICSDateUTC(CFG.eventStartISO || "2027-01-27T20:00:00+05:30");
   const eUTC = toICSDateUTC(CFG.eventEndISO || "2027-01-28T05:30:00+05:30");
 
@@ -482,36 +363,34 @@
     vCal.href = `https://calendar.google.com/calendar/render?${qp.toString()}`;
   }
 
-  const icsBtn = $("#icsBtn");
-  if (icsBtn) {
-    icsBtn.addEventListener("click", () => {
-      const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-      const ics = [
-        "BEGIN:VCALENDAR", "VERSION:2.0",
-        "PRODID:-//Ayushi and Aman//Wedding Invitation//EN",
-        "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-        "BEGIN:VEVENT",
-        `UID:ayushi-aman-wedding-${sUTC}@invite`,
-        `DTSTAMP:${toICSDateUTC(new Date().toISOString())}`,
-        `DTSTART:${sUTC}`, `DTEND:${eUTC}`,
-        `SUMMARY:${esc(calTitle)}`,
-        `LOCATION:${esc(calLoc)}`,
-        `DESCRIPTION:${esc(calDetails)}`,
-        "STATUS:CONFIRMED",
-        "END:VEVENT", "END:VCALENDAR"
-      ].join("\r\n");
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "ayushi-aman-wedding.ics";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast("Calendar invite downloaded");
-    });
-  }
+  $("#icsBtn").addEventListener("click", () => {
+    const esc = (s) =>
+      String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0",
+      "PRODID:-//Ayushi and Aman//Wedding Invitation//EN",
+      "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:ayushi-aman-wedding-${sUTC}@invite`,
+      `DTSTAMP:${toICSDateUTC(new Date().toISOString())}`,
+      `DTSTART:${sUTC}`, `DTEND:${eUTC}`,
+      `SUMMARY:${esc(calTitle)}`,
+      `LOCATION:${esc(calLoc)}`,
+      `DESCRIPTION:${esc(calDetails)}`,
+      "STATUS:CONFIRMED",
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ayushi-aman-wedding.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("Calendar invite downloaded");
+  });
 
   // ------------------------------------------------------------------
   // 10. COPY ADDRESS
@@ -537,54 +416,7 @@
   });
 
   // ------------------------------------------------------------------
-  // 11. WISHES & BLESSINGS (Message box only -> WhatsApp to Amit Garg)
-  // ------------------------------------------------------------------
-  const wishForm = $("#wishForm");
-  const wName = $("#wName");
-  const wText = $("#wText");
-  const wErr = $("#wErr");
-  const wishThanks = $("#wishThanks");
-  const wishWaAgain = $("#wishWaAgain");
-  const wishResetBtn = $("#wishResetBtn");
-
-  wText.addEventListener("input", () => {
-    if (!wErr.hidden && wText.value.trim()) wErr.hidden = true;
-  });
-
-  wishForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = wName.value.trim();
-    const msg = wText.value.trim();
-    if (!msg) {
-      wErr.textContent = "Please write a short blessing or message before sending.";
-      wErr.hidden = false;
-      wText.focus();
-      return;
-    }
-    wErr.hidden = true;
-    const waNum = (CFG.wishes && CFG.wishes.whatsappNumber) || "919899196991";
-    const text = [
-      "Wishes & Blessings for Ayushi & Aman",
-      "",
-      msg,
-      name ? `\n— ${name}` : ""
-    ].filter(Boolean).join("\n");
-    const url = `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
-    wishWaAgain.href = url;
-    wishForm.hidden = true;
-    wishThanks.hidden = false;
-    window.open(url, "_blank", "noopener,noreferrer");
-  });
-
-  wishResetBtn.addEventListener("click", () => {
-    wishForm.reset();
-    wishThanks.hidden = true;
-    wishForm.hidden = false;
-    wText.focus();
-  });
-
-  // ------------------------------------------------------------------
-  // 12. SCROLL REVEAL, DIYA LIGHTING, PROGRESS BAR & AUTO-HIDING DOCK
+  // 11. SCROLL REVEAL, DIYA LIGHTING, PROGRESS BAR & AUTO-HIDING DOCK
   // ------------------------------------------------------------------
   const rvs = $$(".rv");
   if (RM || !("IntersectionObserver" in window)) {
@@ -616,7 +448,6 @@
     const maxY = Math.max(1, card.scrollHeight - card.clientHeight);
     progressBar.style.transform = `scaleX(${Math.min(1, y / maxY).toFixed(4)})`;
 
-    // Light diya lamps & fill golden line as user scrolls
     if (tlw && tlFill) {
       const cRect = card.getBoundingClientRect();
       const tRect = tlw.getBoundingClientRect();
@@ -629,7 +460,6 @@
       });
     }
 
-    // Auto-hide dock on scroll down, show on scroll up
     const dy = y - lastY;
     if (y < 80 || dy < -6) {
       dock.classList.remove("hide");
@@ -638,7 +468,6 @@
     }
     lastY = y;
 
-    // Highlight active section
     let activeId = "home";
     const cTop = card.getBoundingClientRect().top + card.clientHeight * 0.35;
     for (const sec of sections) {

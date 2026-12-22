@@ -28,12 +28,13 @@
   <meta name="twitter:description" content="Wednesday, 27th January 2027 · Seven Seas Hotel, Rohini, New Delhi." />
   <meta name="twitter:image" content="https://piyushgoel2808.github.io/ayushi-aman-wedding/assets/og-image.jpg" />
 
-  <!-- Preload opening door artwork -->
+  <!-- Preload opening door artwork & couple poster -->
   <link rel="preload" as="image" href="assets/doors_rani.webp" />
+  <link rel="preload" as="image" href="assets/couple-poster.jpg" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/og-image.jpg" />
 
-  <!-- Google Fonts matching reference card -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -41,10 +42,10 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
-  <!-- Reusable SVG defs & symbols -->
+  <!-- Reusable SVG defs & symbols (defined once) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="ogr" x1="0" x2="1">
@@ -77,6 +78,12 @@
           <path d="M50 52.8h14" />
         </g>
       </symbol>
+      <symbol id="ico-phone" viewBox="0 0 24 24">
+        <path d="M6.8 4.2h3l1.3 4-2 1.8a12.8 12.8 0 0 0 4.9 4.9l1.8-2 4 1.3v3a1.8 1.8 0 0 1-2 1.8C10.7 18.2 5.8 13.3 5 6.2a1.8 1.8 0 0 1 1.8-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="ico-down" viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
     </defs>
   </svg>
 
@@ -84,9 +91,9 @@
     <!-- Thin gold scroll-progress hairline -->
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
-    <!-- Top-right Sound Toggle (shown after opening) -->
+    <!-- Top-right Sound Toggle (shown after doors open) -->
     <button type="button" class="topbtn" id="mute" aria-label="Mute audio" hidden>
-      <svg id="muteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
       </svg>
     </button>
@@ -94,38 +101,40 @@
     <!-- Scrollable Wedding Card -->
     <main id="card" aria-label="Ayushi and Aman Wedding Invitation">
 
-      <!-- 1. CURTAIN REVEAL + LOOPING COUPLE SCENE -->
-      <section class="reveal" id="reveal" aria-label="Ayushi and Aman">
-        <img class="still" id="rvStill" src="assets/couple.webp" alt="Stylized Indian wedding couple illustration inside a jharokha arch" />
-        <video id="rvA" muted playsinline webkit-playsinline preload="metadata" poster="assets/curtain.webp" src="assets/reveal.mp4"></video>
-        <video id="rvB" class="lp" muted playsinline webkit-playsinline loop preload="metadata" poster="assets/couple.webp" src="assets/loop.mp4"></video>
+      <!-- 1. CURTAIN REVEAL + AYUSHI & AMAN VIDEO -->
+      <section class="reveal" id="reveal" aria-label="Ayushi and Aman wedding animation">
+        <img class="still" src="assets/couple-poster.jpg" alt="Ayushi and Aman smiling under a marigold jharokha arch" />
+        <video
+          id="coupleVideo"
+          playsinline
+          webkit-playsinline
+          loop
+          preload="auto"
+          poster="assets/couple-poster.jpg"
+          src="assets/couple-reveal.mp4"
+        ></video>
         <div class="cur l" aria-hidden="true"></div>
         <div class="cur r" aria-hidden="true"></div>
         <div class="rbot">
           <div class="rk">SHUBH VIVAH</div>
-          <div class="rnames gold"><span>Ayushi</span><em>weds</em><span>Aman</span></div>
-          <p class="rfor">27 · 01 · 2027 · New Delhi</p>
+          <h1 class="rnames gold"><span>Ayushi</span><em>weds</em><span>Aman</span></h1>
           <a href="#home" class="rcue" aria-label="Scroll down to invitation">
             Scroll down
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
+            <svg width="18" height="18" aria-hidden="true"><use href="#ico-down" /></svg>
           </a>
         </div>
       </section>
 
-      <!-- 2. HERO -->
-      <section class="hero slim" id="home">
+      <!-- 2. BLESSING HERO (no duplicated names/date pill) -->
+      <section class="hero" id="home" aria-label="Blessing and Invitation">
         <div class="jaali" aria-hidden="true"></div>
         <img class="emblem rv" src="assets/ganesh.webp" alt="Golden Ganesha emblem" loading="lazy" decoding="async" />
-        <div class="bless gold rv">With the blessings of Almighty &amp; our Elders</div>
-        <h1 class="shubh deva gold rv" lang="hi">शुभ विवाह</h1>
-        <div class="names gold rv">
-          <span>Ayushi</span><span class="amp">weds</span><span>Aman</span>
-        </div>
+        <p class="bless gold rv">With the blessings of Almighty &amp; our Elders</p>
+        <p class="shubh deva gold rv" lang="hi">शुभ विवाह</p>
         <p class="inv rv">Together with our families, we joyfully invite you to celebrate the wedding of</p>
-        <div class="date-pill rv">27 · 01 · 2027</div>
-        <a href="#sFamilies" class="cue rv" aria-label="Scroll to family details">
+        <a href="#sFamilies" class="cue rv" aria-label="Scroll to families">
           Scroll down
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" /></svg>
+          <svg width="18" height="18" aria-hidden="true"><use href="#ico-down" /></svg>
         </a>
       </section>
 
@@ -170,22 +179,22 @@
         </div>
       </section>
 
-      <!-- 4. SCRATCH TO REVEAL DATE & COUNTDOWN -->
+      <!-- 4. AUTO-REVEAL DATE & LIVE COUNTDOWN -->
       <section class="sec" id="sDate" aria-label="Save the Date and Countdown">
         <div class="kicker rv">Save the Date</div>
-        <h2 class="h2 rv">When is the Wedding?</h2>
+        <h2 class="h2 rv">The Auspicious Day</h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
-        <div class="scratch rv" id="scratch" role="button" tabindex="0" aria-label="Scratch, tap, or press Enter to reveal the wedding date: Wednesday, 27th January 2027">
-          <div class="under" aria-live="polite">
+        <div class="date-card" id="dateCard" aria-live="polite">
+          <div class="under">
             <div class="day">WEDNESDAY</div>
             <div class="dd">27</div>
             <div class="mm">JANUARY 2027</div>
-            <div class="muh">Reception of Barat · 8:00 PM</div>
           </div>
-          <canvas id="scv" aria-hidden="true"></canvas>
+          <!-- Silk gold veil that automatically parts & fades when scrolled into view -->
+          <div class="date-veil l" aria-hidden="true"></div>
+          <div class="date-veil r" aria-hidden="true"></div>
         </div>
-        <p class="hint" id="dHint">Swipe or scratch the gold card to reveal the date</p>
 
         <div class="count" id="count" aria-live="polite">
           <div><b id="cD">--</b><span>Days</span></div>
@@ -240,7 +249,7 @@
       <!-- 6. VENUE -->
       <section class="sec venue" id="sVenue" aria-label="Venue and Directions">
         <div class="kicker rv">Venue</div>
-        <h2 class="h2 rv">Seven Seas Hotel</h2>
+        <h2 class="h2 rv">Where to Celebrate</h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
         <div class="arch rv">
@@ -264,7 +273,6 @@
         <div class="btns rv">
           <a
             class="btn pri"
-            id="vMap"
             href="https://www.google.com/maps/dir/?api=1&destination=Seven+Seas+Hotel,+12+Mangalam+Place,+Sector+3,+Rohini,+New+Delhi+110085"
             target="_blank"
             rel="noopener noreferrer"
@@ -279,81 +287,34 @@
         </div>
       </section>
 
-      <!-- 7. WISHES & BLESSINGS (Message box only — no guest count / attendance / plus-ones) -->
-      <section class="sec" id="sWishes" aria-label="Wishes and Blessings">
-        <div class="kicker rv">Wishes &amp; Blessings</div>
-        <h2 class="h2 rv">Send Your Warm Wishes</h2>
-        <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
-        <p class="sub rv">Your blessings and love mean the world to Ayushi &amp; Aman.</p>
-
-        <form class="wishf rv" id="wishForm" novalidate>
-          <label for="wName">Name <span style="font-weight:400">(optional)</span></label>
-          <input id="wName" name="name" maxlength="80" placeholder="Your name or family" autocomplete="name" />
-
-          <label for="wText">Message</label>
-          <textarea id="wText" name="message" rows="4" maxlength="800" required placeholder="Write your wishes and blessings for Ayushi &amp; Aman…"></textarea>
-          <p class="ferr" id="wErr" role="alert" hidden></p>
-
-          <div class="btns" style="margin-top:18px">
-            <button type="submit" class="btn wa" id="wishSendBtn" style="width:100%">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.6-.4z" /></svg>
-              Send Wishes via WhatsApp
-            </button>
-          </div>
-          <p class="fnote">Opens a prefilled WhatsApp message to Amit Garg. Nothing is stored on this website.</p>
-        </form>
-
-        <div class="wish-thanks" id="wishThanks" role="status" aria-live="polite" hidden>
-          <div class="wt-icon">✓</div>
-          <h3>Thank you for your blessings</h3>
-          <p>Your warm note for Ayushi &amp; Aman is ready to send on WhatsApp to Amit Garg.</p>
-          <div class="btns">
-            <a class="btn wa" id="wishWaAgain" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
-            <button type="button" class="btn ghost" id="wishResetBtn">Write Another</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. R.S.V.P. / CONTACT -->
-      <section class="sec" id="sContact" aria-label="RSVP and Contact" style="padding-top:14px">
-        <div class="kicker rv">R.S.V.P. / Contact</div>
-        <h2 class="h2 rv">We’d Love to Hear From You</h2>
+      <!-- 7. CONTACT (Call-only; no RSVP, no wishes, no forms) -->
+      <section class="sec" id="sContact" aria-label="Contact" style="padding-top:14px">
+        <div class="kicker rv">Contact</div>
+        <h2 class="h2 rv">For Any Assistance</h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
         <div class="contacts">
           <article class="contact-card rv">
             <h3>Amit Garg</h3>
             <p class="cphone">9899196991</p>
-            <div class="cbtns">
-              <a class="btn ghost sm" href="tel:+919899196991" aria-label="Call Amit Garg at 9899196991">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.8 4.2h3l1.3 4-2 1.8a12.8 12.8 0 0 0 4.9 4.9l1.8-2 4 1.3v3a1.8 1.8 0 0 1-2 1.8C10.7 18.2 5.8 13.3 5 6.2a1.8 1.8 0 0 1 1.8-2Z" /></svg>
-                Call
-              </a>
-              <a class="btn wa sm" href="https://wa.me/919899196991" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Amit Garg at 9899196991">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.6-.4z" /></svg>
-                WhatsApp
-              </a>
-            </div>
+            <a class="btn ghost sm" href="tel:+919899196991" aria-label="Call Amit Garg at 9899196991">
+              <svg aria-hidden="true"><use href="#ico-phone" /></svg>
+              Call
+            </a>
           </article>
 
           <article class="contact-card rv">
             <h3>Sumit Garg</h3>
             <p class="cphone">9811190119</p>
-            <div class="cbtns">
-              <a class="btn ghost sm" href="tel:+919811190119" aria-label="Call Sumit Garg at 9811190119">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.8 4.2h3l1.3 4-2 1.8a12.8 12.8 0 0 0 4.9 4.9l1.8-2 4 1.3v3a1.8 1.8 0 0 1-2 1.8C10.7 18.2 5.8 13.3 5 6.2a1.8 1.8 0 0 1 1.8-2Z" /></svg>
-                Call
-              </a>
-              <a class="btn wa sm" href="https://wa.me/919811190119" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Sumit Garg at 9811190119">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.6-.4z" /></svg>
-                WhatsApp
-              </a>
-            </div>
+            <a class="btn ghost sm" href="tel:+919811190119" aria-label="Call Sumit Garg at 9811190119">
+              <svg aria-hidden="true"><use href="#ico-phone" /></svg>
+              Call
+            </a>
           </article>
         </div>
       </section>
 
-      <!-- 9. CLOSING -->
+      <!-- 8. CLOSING -->
       <svg class="scallop up" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"></svg>
       <footer class="closing" aria-label="Closing gratitude">
         <div class="jaali" aria-hidden="true"></div>
@@ -361,7 +322,6 @@
           <svg><use href="#aa-mono" /></svg>
         </div>
         <p class="line gold rv">With love and gratitude, <br />the Garg &amp; Aggarwal families</p>
-        <div class="sig rv">Ayushi &amp; Aman · 27 · 01 · 2027</div>
 
         <div class="closing-actions rv">
           <button type="button" class="top-link" id="backTopBtn">↑ Back to top</button>
@@ -374,26 +334,14 @@
       </footer>
     </main>
 
-    <!-- Floating Glass Navigation Dock -->
+    <!-- Floating Glass Navigation Dock (5 clean links) -->
     <nav class="dock" id="dock" aria-label="Quick navigation" hidden>
       <a href="#home" data-sec="home" class="on">Home</a>
       <a href="#sFamilies" data-sec="sFamilies">Families</a>
       <a href="#sDay" data-sec="sDay">Programme</a>
       <a href="#sVenue" data-sec="sVenue">Venue</a>
-      <a href="#sWishes" data-sec="sWishes">Wishes</a>
       <a href="#sContact" data-sec="sContact">Contact</a>
     </nav>
-
-    <!-- OPENING FILM INTERLUDE -->
-    <section id="film" hidden aria-label="Opening wedding film">
-      <video id="filmv" playsinline webkit-playsinline preload="auto" poster="assets/film_poster.jpg" src="assets/film.mp4"></video>
-      <div class="shade"></div>
-      <p class="cap" id="cap1">With the blessings of Almighty &amp; our Elders</p>
-      <p class="cap" id="cap2">Ayushi weds Aman · 27 January 2027</p>
-      <button type="button" class="pill" id="skip">Skip ›</button>
-      <button type="button" class="pill" id="unmute" hidden>🔊 Tap for sound</button>
-      <button type="button" class="btn goldb" id="next" hidden>Open Card ›</button>
-    </section>
 
     <!-- OPENING DOORS & GOLDEN SEAL -->
     <section id="cover" class="ready" aria-label="Wedding invitation doors">
@@ -416,14 +364,14 @@
       </div>
     </section>
 
-    <!-- Gold spark & petal canvas (bursts on seal open & scratch reveal) -->
+    <!-- Gold spark & petal canvas -->
     <canvas id="petals" aria-hidden="true"></canvas>
 
     <!-- Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="config.js?v=4" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="config.js?v=5" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
