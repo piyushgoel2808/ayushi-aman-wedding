@@ -18,6 +18,7 @@
   const muteBtn = $("#mute");
   const revealSec = $("#reveal");
   const coupleVideo = $("#coupleVideo");
+  const bgMusic = $("#bgMusic");
   const dock = $("#dock");
   const progressBar = $("#progressBar");
 
@@ -168,31 +169,48 @@
   }
 
   // ------------------------------------------------------------------
-  // 5. VIDEO AUDIO MUTE TOGGLE
+  // 5. BACKGROUND SONG MUTE TOGGLE (video stays muted to avoid clash)
   // ------------------------------------------------------------------
+  if (bgMusic) bgMusic.volume = 0.55;
+  if (coupleVideo) coupleVideo.muted = true;
+
   let muted = false;
   function setMute(m) {
     muted = m;
-    if (coupleVideo) coupleVideo.muted = m;
+    if (bgMusic) bgMusic.muted = m;
     muteBtn.setAttribute("aria-label", m ? "Unmute sound" : "Mute sound");
     muteBtn.innerHTML = m
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
   }
+
+  function startMusic() {
+    if (!bgMusic || muted) return;
+    bgMusic.muted = false;
+    const p = bgMusic.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        setMute(true);
+      });
+    }
+  }
+
   muteBtn.addEventListener("click", () => {
     setMute(!muted);
-    if (!muted && coupleVideo && coupleVideo.paused) {
-      coupleVideo.play().catch(() => {});
+    if (!muted && bgMusic && bgMusic.paused) {
+      startMusic();
     }
   });
 
-  // Pause audio when tab is hidden
+  // Pause audio & video when tab is hidden
   document.addEventListener("visibilitychange", () => {
-    if (!coupleVideo || !opened) return;
+    if (!opened) return;
     if (document.hidden) {
-      coupleVideo.pause();
-    } else if (!RM) {
-      coupleVideo.play().catch(() => {});
+      if (bgMusic) bgMusic.pause();
+      if (coupleVideo) coupleVideo.pause();
+    } else {
+      if (bgMusic && !muted) bgMusic.play().catch(() => {});
+      if (coupleVideo && !RM) coupleVideo.play().catch(() => {});
     }
   });
 
@@ -211,17 +229,11 @@
     }
 
     revealSec.classList.add("on");
-    // Start Ayushi & Aman's uploaded video with sound (falls back to muted if browser blocks)
+    // Play Ayushi & Aman's muted reveal video (music runs separately via #bgMusic)
     if (coupleVideo) {
-      coupleVideo.muted = muted;
+      coupleVideo.muted = true;
       coupleVideo.currentTime = 0;
-      const p = coupleVideo.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
-          setMute(true);
-          coupleVideo.play().catch(() => {});
-        });
-      }
+      coupleVideo.play().catch(() => {});
     }
 
     // Smoothly part the silk curtains once the outer doors have swung wide
@@ -233,6 +245,7 @@
   seal.addEventListener("click", () => {
     if (opened) return;
     opened = true;
+    startMusic();
     const appRect = $("#app").getBoundingClientRect();
     const sRect = seal.getBoundingClientRect();
     sparks(
