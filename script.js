@@ -539,6 +539,71 @@
   });
 
   // ------------------------------------------------------------------
+  // 10b. VENUE PHOTO AUTO-FLIPPING GALLERY
+  // ------------------------------------------------------------------
+  const venueSlider = $("#venueSlider");
+  const venueSlides = $$(".v-slide", venueSlider || document);
+  const venueDots = $$(".venue-dot", venueSlider || document);
+  const venueCap = $("#venueCap");
+  const venueLabels = ["Lawn & Pavilion", "Main Entrance"];
+  let venueIdx = 0;
+  let venueInView = false;
+  let venueTimer = null;
+
+  function showVenueSlide(idx) {
+    if (!venueSlides.length) return;
+    venueIdx = (idx + venueSlides.length) % venueSlides.length;
+    venueSlides.forEach((img, i) => img.classList.toggle("active", i === venueIdx));
+    venueDots.forEach((dot, i) => {
+      const on = i === venueIdx;
+      dot.classList.toggle("active", on);
+      dot.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (venueCap && venueLabels[venueIdx]) {
+      venueCap.textContent = venueLabels[venueIdx];
+    }
+  }
+
+  function startVenueTimer() {
+    if (RM || venueSlides.length < 2 || venueTimer) return;
+    venueTimer = setInterval(() => {
+      if (venueInView && !document.hidden) {
+        showVenueSlide(venueIdx + 1);
+      }
+    }, 4500);
+  }
+
+  function stopVenueTimer() {
+    if (venueTimer) {
+      clearInterval(venueTimer);
+      venueTimer = null;
+    }
+  }
+
+  venueDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.idx);
+      if (!Number.isNaN(idx)) {
+        showVenueSlide(idx);
+        stopVenueTimer();
+        startVenueTimer();
+      }
+    });
+  });
+
+  if (venueSlider && venueSlides.length > 1 && "IntersectionObserver" in window) {
+    const vObs = new IntersectionObserver(
+      (entries) => {
+        venueInView = entries.some((e) => e.isIntersecting);
+        if (venueInView) startVenueTimer();
+        else stopVenueTimer();
+      },
+      { root: card, threshold: 0.25 }
+    );
+    vObs.observe(venueSlider);
+  }
+
+  // ------------------------------------------------------------------
   // 11. SCROLL REVEAL, DIYA LIGHTING, PROGRESS BAR & AUTO-HIDING DOCK
   // ------------------------------------------------------------------
   const rvs = $$(".rv");

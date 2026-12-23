@@ -1171,43 +1171,87 @@ a {
 }
 
 /* ---------- 6. VENUE ---------- */
-.arch {
+.venue-slider {
   position: relative;
-  width: 84%;
-  max-width: 320px;
+  width: 100%;
+  max-width: 360px;
   margin: 0 auto;
-  aspect-ratio: 4 / 5;
-  isolation: isolate;
 }
 
-.arch .fr,
-.arch .ph {
+.venue-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #2b0815;
+  box-shadow:
+    0 22px 42px -20px rgba(70, 15, 30, .55),
+    0 0 0 1px var(--line),
+    0 0 0 5px var(--card),
+    0 0 0 6.5px rgba(200, 150, 60, .42);
+}
+
+.venue-frame .v-slide {
   position: absolute;
   inset: 0;
-  -webkit-mask: var(--archmask) center/100% 100% no-repeat;
-  mask: var(--archmask) center/100% 100% no-repeat;
-}
-
-.arch .fr {
-  background: var(--gold);
-}
-
-.arch .ph {
-  inset: 5px;
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity .9s ease-in-out, transform 4.5s ease-out;
+  pointer-events: none;
 }
 
-.arch::after {
+.venue-frame .v-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.venue-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(28, 6, 15, .72) 100%);
+  color: #fbe8c2;
+  font-family: Cinzel, serif;
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-align: center;
+  pointer-events: none;
+}
+
+.venue-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  margin: 14px auto 0;
+}
+
+.venue-dot {
+  position: relative;
+  width: 8px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(176, 125, 44, .32);
+  transition: width .35s ease, background .35s ease;
+}
+
+.venue-dot::before {
   content: "";
   position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -14px;
-  height: 24px;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, .45), transparent);
-  z-index: -1;
+  inset: -14px -8px;
+}
+
+.venue-dot.active {
+  width: 24px;
+  background: var(--primary);
 }
 
 .vname {

@@ -27,7 +27,11 @@ window.INVITE_CONFIG = {
     closingPoster: "assets/closing-poster.jpg",
     song: "assets/song.mp3",
     ganesh: "assets/ganesh.webp",
-    venuePhoto: "assets/venue.webp"
+    venuePhoto: "assets/venue-lawn.webp",
+    venuePhotos: [
+      { src: "assets/venue-lawn.webp?v=12", label: "Lawn & Pavilion" },
+      { src: "assets/venue-entrance.webp?v=12", label: "Main Entrance" }
+    ]
   },
 
   // Calendar event details

@@ -42,7 +42,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <!-- Luxury Living Ambient Backdrop (inspired by Ayushi & Aman's Ring Ceremony card) -->
@@ -289,9 +289,28 @@
         <h2 class="h2 rv">Where to Celebrate</h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
-        <div class="arch rv">
-          <div class="fr"></div>
-          <img class="ph" src="assets/venue.webp" alt="Illuminated wedding venue arch" loading="lazy" decoding="async" />
+        <div class="venue-slider rv" id="venueSlider" aria-roledescription="carousel" aria-label="Seven Seas Banquet & Lawn photos">
+          <div class="venue-frame">
+            <img
+              class="v-slide active"
+              src="assets/venue-lawn.webp?v=12"
+              alt="Seven Seas Banquet &amp; Lawn illuminated pavilion and garden at dusk"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="v-slide"
+              src="assets/venue-entrance.webp?v=12"
+              alt="Seven Seas Banquet &amp; Lawn main entrance gate with lit Seven Seas signage"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="venue-cap" id="venueCap" aria-live="polite">Lawn &amp; Pavilion</div>
+          </div>
+          <div class="venue-dots" role="tablist" aria-label="Choose venue photo">
+            <button type="button" class="venue-dot active" data-idx="0" role="tab" aria-selected="true" aria-label="Show Lawn and Pavilion photo"></button>
+            <button type="button" class="venue-dot" data-idx="1" role="tab" aria-selected="false" aria-label="Show Main Entrance photo"></button>
+          </div>
         </div>
 
         <div class="vname rv">Seven Seas Banquet &amp; Lawn</div>
@@ -431,7 +450,7 @@
 
   <audio id="bgMusic" src="assets/song.mp3?v=8" loop preload="metadata"></audio>
 
-  <script src="config.js?v=11" defer></script>
-  <script src="script.js?v=11" defer></script>
+  <script src="config.js?v=12" defer></script>
+  <script src="script.js?v=12" defer></script>
 </body>
 </html>
