@@ -551,8 +551,49 @@ a {
 }
 
 .reveal .still { z-index: 0; }
-.reveal video { z-index: 1; }
-.reveal.rm video { visibility: hidden; }
+.reveal .rv-vid {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity .95s ease-in-out;
+}
+.reveal .rv-vid.active {
+  z-index: 1;
+  opacity: 1;
+}
+#coupleVideo2 {
+  object-position: 50% 42%;
+}
+.reveal.rm .rv-vid { visibility: hidden; }
+
+.vid-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  margin: 12px auto 0;
+}
+
+.vid-dot {
+  position: relative;
+  width: 8px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(246, 227, 161, .38);
+  transition: width .35s ease, background .35s ease;
+}
+
+.vid-dot::before {
+  content: "";
+  position: absolute;
+  inset: -14px -8px;
+}
+
+.vid-dot.active {
+  width: 24px;
+  background: #f6e3a1;
+  box-shadow: 0 0 10px rgba(246, 227, 161, .45);
+}
 
 .reveal .cur {
   position: absolute;
@@ -1290,18 +1331,106 @@ a {
 /* ---------- 8. CLOSING ---------- */
 .closing {
   position: relative;
-  background: var(--deep);
+  background: radial-gradient(120% 70% at 50% 0%, var(--deep2), var(--deep) 58%, #260613 100%);
   color: #f3dfc0;
-  padding: 48px 24px calc(var(--safe-b) + 92px);
+  padding: 56px 24px calc(var(--safe-b) + 96px);
   text-align: center;
   overflow: hidden;
 }
 
+.closing-halo {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 360px;
+  height: 460px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 45%, rgba(246, 227, 161, .16) 0%, rgba(200, 150, 60, .06) 44%, transparent 72%);
+  pointer-events: none;
+}
+
+/* Bespoke arched heirloom frame embedded into the wine card */
+.keepsake {
+  position: relative;
+  width: min(74%, 268px);
+  margin: 0 auto 22px;
+  z-index: 1;
+}
+
+.keepsake-outer {
+  position: relative;
+  padding: 5px;
+  border-radius: 96px 96px 22px 22px;
+  background: linear-gradient(160deg, rgba(246, 227, 161, .82), rgba(164, 118, 38, .45) 45%, rgba(246, 227, 161, .7) 100%);
+  box-shadow:
+    0 26px 52px -18px rgba(0, 0, 0, .72),
+    0 0 0 1px rgba(246, 227, 161, .22),
+    0 0 0 9px rgba(59, 10, 29, .55),
+    0 0 0 10px rgba(246, 227, 161, .28);
+}
+
+.keepsake-inner {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 91px 91px 17px 17px;
+  overflow: hidden;
+  background: #2b0815;
+}
+
+.keepsake-inner video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  display: block;
+}
+
+/* Soft edge feathering so the illustration blends organically into the wine ground */
+.keepsake-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 92% 96% at 50% 48%, transparent 62%, rgba(36, 5, 16, .34) 100%),
+    linear-gradient(180deg, rgba(36, 5, 16, .12) 0%, transparent 14%, transparent 82%, rgba(36, 5, 16, .48) 100%);
+  box-shadow: inset 0 0 0 1px rgba(246, 227, 161, .28);
+  border-radius: 91px 91px 17px 17px;
+}
+
+.keepsake-replay {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(28, 6, 15, .72);
+  color: #f6e3a1;
+  border: 1px solid rgba(246, 227, 161, .42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform .2s ease, opacity .3s ease;
+}
+
+.keepsake-replay:active { transform: scale(.92); }
+.keepsake-replay svg { width: 17px; height: 17px; }
+
+.closing-orn {
+  width: 160px;
+  height: 16px;
+  margin: 4px auto 18px;
+  opacity: .9;
+}
+
 .closing-mono {
   position: relative;
-  width: 66px;
-  height: 66px;
-  margin: 0 auto 14px;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
   color: #f6e3a1;
 }
 

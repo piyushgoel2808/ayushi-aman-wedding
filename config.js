@@ -21,6 +21,10 @@ window.INVITE_CONFIG = {
   media: {
     coupleVideo: "assets/couple-reveal.mp4",
     couplePoster: "assets/couple-poster.jpg",
+    coupleVideo2: "assets/couple-reveal-2.mp4",
+    couplePoster2: "assets/couple-poster-2.jpg",
+    closingVideo: "assets/closing-keepsake.mp4",
+    closingPoster: "assets/closing-poster.jpg",
     song: "assets/song.mp3",
     ganesh: "assets/ganesh.webp",
     venuePhoto: "assets/venue.webp"

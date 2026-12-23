@@ -18,6 +18,11 @@
   const muteBtn = $("#mute");
   const revealSec = $("#reveal");
   const coupleVideo = $("#coupleVideo");
+  const coupleVideo2 = $("#coupleVideo2");
+  const vidDots = $$(".vid-dot");
+  const closingVideo = $("#closingVideo");
+  const keepsakeEl = $("#keepsake");
+  const keepsakeReplay = $("#keepsakeReplay");
   const bgMusic = $("#bgMusic");
   const dock = $("#dock");
   const progressBar = $("#progressBar");
@@ -169,10 +174,68 @@
   }
 
   // ------------------------------------------------------------------
-  // 5. BACKGROUND SONG MUTE TOGGLE (video stays muted to avoid clash)
+  // 5. BACKGROUND SONG MUTE TOGGLE (videos stay muted to avoid clash)
   // ------------------------------------------------------------------
   if (bgMusic) bgMusic.volume = 0.55;
-  if (coupleVideo) coupleVideo.muted = true;
+  const heroVideos = [coupleVideo, coupleVideo2].filter(Boolean);
+  heroVideos.forEach((v) => { v.muted = true; });
+  if (closingVideo) closingVideo.muted = true;
+
+  let activeVidIdx = 0;
+  let heroInView = true;
+  let heroV2Loaded = false;
+
+  function ensureHeroV2Loaded() {
+    if (heroV2Loaded || !coupleVideo2) return;
+    heroV2Loaded = true;
+    const ds = coupleVideo2.getAttribute("data-src");
+    if (ds && !coupleVideo2.src) {
+      coupleVideo2.src = ds;
+      coupleVideo2.load();
+    }
+  }
+
+  function showHeroVideo(idx) {
+    if (!heroVideos.length) return;
+    const nextIdx = (idx + heroVideos.length) % heroVideos.length;
+    if (nextIdx === 1) ensureHeroV2Loaded();
+    activeVidIdx = nextIdx;
+    heroVideos.forEach((v, i) => {
+      const isActive = i === nextIdx;
+      v.classList.toggle("active", isActive);
+      if (isActive) {
+        v.muted = true;
+        v.currentTime = 0;
+        if (opened && heroInView && !document.hidden && !RM) {
+          v.play().catch(() => {});
+        }
+      } else {
+        setTimeout(() => {
+          if (activeVidIdx !== i) v.pause();
+        }, 1000);
+      }
+    });
+    vidDots.forEach((d, i) => {
+      const isActive = i === nextIdx;
+      d.classList.toggle("active", isActive);
+      d.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+  }
+
+  heroVideos.forEach((v, i) => {
+    v.addEventListener("ended", () => {
+      if (i === activeVidIdx && opened && heroInView && !RM) {
+        showHeroVideo(i + 1);
+      }
+    });
+  });
+
+  vidDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.idx);
+      if (!Number.isNaN(idx)) showHeroVideo(idx);
+    });
+  });
 
   let muted = false;
   function setMute(m) {
@@ -202,17 +265,84 @@
     }
   });
 
-  // Pause audio & video when tab is hidden
+  // Pause audio & videos when tab is hidden
   document.addEventListener("visibilitychange", () => {
     if (!opened) return;
     if (document.hidden) {
       if (bgMusic) bgMusic.pause();
-      if (coupleVideo) coupleVideo.pause();
+      heroVideos.forEach((v) => v.pause());
+      if (closingVideo) closingVideo.pause();
     } else {
       if (bgMusic && !muted) bgMusic.play().catch(() => {});
-      if (coupleVideo && !RM) coupleVideo.play().catch(() => {});
+      const cur = heroVideos[activeVidIdx];
+      if (cur && heroInView && !RM) cur.play().catch(() => {});
     }
   });
+
+  // Pause hero video rotation when scrolled out of view (battery + smoothness)
+  if ("IntersectionObserver" in window && revealSec) {
+    const heroObs = new IntersectionObserver(
+      (entries) => {
+        heroInView = entries.some((e) => e.isIntersecting);
+        const cur = heroVideos[activeVidIdx];
+        if (!opened || !cur || RM) return;
+        if (heroInView && !document.hidden) {
+          cur.play().catch(() => {});
+        } else {
+          heroVideos.forEach((v) => v.pause());
+        }
+      },
+      { root: card, threshold: 0.2 }
+    );
+    heroObs.observe(revealSec);
+  }
+
+  // Lazy-load & play Closing heirloom keepsake video ONCE when scrolled into view
+  let closingLoaded = false;
+  let closingPlayed = false;
+
+  function loadAndPlayClosing(forceReplay = false) {
+    if (!closingVideo || RM) return;
+    if (!closingLoaded) {
+      closingLoaded = true;
+      const ds = closingVideo.getAttribute("data-src");
+      if (ds && !closingVideo.src) {
+        closingVideo.src = ds;
+        closingVideo.load();
+      }
+    }
+    if (closingPlayed && !forceReplay) return;
+    closingPlayed = true;
+    closingVideo.muted = true;
+    closingVideo.currentTime = 0;
+    if (keepsakeReplay) keepsakeReplay.hidden = true;
+    closingVideo.play().catch(() => {
+      if (keepsakeReplay) keepsakeReplay.hidden = false;
+    });
+  }
+
+  if (closingVideo) {
+    closingVideo.addEventListener("ended", () => {
+      if (keepsakeReplay) keepsakeReplay.hidden = false;
+    });
+  }
+
+  if (keepsakeReplay) {
+    keepsakeReplay.addEventListener("click", () => loadAndPlayClosing(true));
+  }
+
+  if ("IntersectionObserver" in window && keepsakeEl && closingVideo && !RM) {
+    const closeObs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          loadAndPlayClosing(false);
+          closeObs.disconnect();
+        }
+      },
+      { root: card, threshold: 0.35 }
+    );
+    closeObs.observe(keepsakeEl);
+  }
 
   // ------------------------------------------------------------------
   // 6. OPENING: SEAL -> 3D DOORS -> PARTING SILK CURTAINS -> VIDEO
@@ -229,12 +359,9 @@
     }
 
     revealSec.classList.add("on");
-    // Play Ayushi & Aman's muted reveal video (music runs separately via #bgMusic)
-    if (coupleVideo) {
-      coupleVideo.muted = true;
-      coupleVideo.currentTime = 0;
-      coupleVideo.play().catch(() => {});
-    }
+    // Play rotating hero film starting with couple-reveal.mp4, silently prefetch v2 after 1.5s
+    showHeroVideo(0);
+    setTimeout(ensureHeroV2Loaded, 1500);
 
     // Smoothly part the silk curtains once the outer doors have swung wide
     setTimeout(() => {

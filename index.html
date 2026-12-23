@@ -42,7 +42,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <!-- Luxury Living Ambient Backdrop (inspired by Ayushi & Aman's Ring Ceremony card) -->
@@ -123,24 +123,38 @@
     <!-- Scrollable Wedding Card -->
     <main id="card" aria-label="Ayushi and Aman Wedding Invitation">
 
-      <!-- 1. CURTAIN REVEAL + AYUSHI & AMAN VIDEO -->
+      <!-- 1. CURTAIN REVEAL + AYUSHI & AMAN ROTATING VIDEOS -->
       <section class="reveal" id="reveal" aria-label="Ayushi and Aman wedding animation">
         <img class="still" src="assets/couple-poster.jpg?v=8" alt="Ayushi and Aman smiling under a marigold jharokha arch" />
         <video
           id="coupleVideo"
+          class="rv-vid active"
           muted
           playsinline
           webkit-playsinline
-          loop
           preload="auto"
           poster="assets/couple-poster.jpg?v=8"
           src="assets/couple-reveal.mp4?v=8"
+        ></video>
+        <video
+          id="coupleVideo2"
+          class="rv-vid"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="none"
+          poster="assets/couple-poster-2.jpg?v=11"
+          data-src="assets/couple-reveal-2.mp4?v=11"
         ></video>
         <div class="cur l" aria-hidden="true"></div>
         <div class="cur r" aria-hidden="true"></div>
         <div class="rbot">
           <div class="rk">SHUBH VIVAH</div>
           <h1 class="rnames gold"><span>Ayushi</span><em>weds</em><span>Aman</span></h1>
+          <div class="vid-dots" role="tablist" aria-label="Switch wedding film">
+            <button type="button" class="vid-dot active" data-idx="0" role="tab" aria-selected="true" aria-label="Play first wedding film"></button>
+            <button type="button" class="vid-dot" data-idx="1" role="tab" aria-selected="false" aria-label="Play second wedding film"></button>
+          </div>
           <a href="#home" class="rcue" aria-label="Scroll down to invitation">
             Scroll down
             <svg width="18" height="18" aria-hidden="true"><use href="#ico-down" /></svg>
@@ -338,8 +352,35 @@
 
       <!-- 8. CLOSING -->
       <svg class="scallop up" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <footer class="closing" aria-label="Closing gratitude">
+      <footer class="closing" id="sClosing" aria-label="Closing gratitude">
         <div class="jaali" aria-hidden="true"></div>
+        <div class="closing-halo" aria-hidden="true"></div>
+
+        <figure class="keepsake rv" id="keepsake" aria-label="Illustrated keepsake animation of Ayushi and Aman">
+          <div class="keepsake-outer">
+            <div class="keepsake-inner">
+              <video
+                id="closingVideo"
+                muted
+                playsinline
+                webkit-playsinline
+                preload="none"
+                poster="assets/closing-poster.jpg?v=11"
+                data-src="assets/closing-keepsake.mp4?v=11"
+              ></video>
+              <div class="keepsake-vignette" aria-hidden="true"></div>
+            </div>
+          </div>
+          <button type="button" class="keepsake-replay" id="keepsakeReplay" aria-label="Replay illustration" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+        </figure>
+
+        <svg class="orn rv closing-orn" aria-hidden="true"><use href="#orn" /></svg>
+
         <div class="closing-mono rv" aria-hidden="true">
           <svg><use href="#aa-mono" /></svg>
         </div>
@@ -390,7 +431,7 @@
 
   <audio id="bgMusic" src="assets/song.mp3?v=8" loop preload="metadata"></audio>
 
-  <script src="config.js?v=10" defer></script>
-  <script src="script.js?v=10" defer></script>
+  <script src="config.js?v=11" defer></script>
+  <script src="script.js?v=11" defer></script>
 </body>
 </html>
