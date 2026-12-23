@@ -8,12 +8,11 @@ X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:ayushi-aman-wedding-20270127@invite
 DTSTAMP:20261222T090000Z
-DTSTART:20270127T143000Z
+DTSTART:20270127T150000Z
 DTEND:20270128T000000Z
 SUMMARY:Wedding of Ayushi & Aman
-LOCATION:Seven Seas Hotel, 12, Mangalam Place, Sector 3, Rohini, New Delhi - 110085
-GEO:28.70037;77.11491
-DESCRIPTION:With the blessings of Almighty & our Elders\, we joyfully invite you to celebrate the wedding of Ayushi & Aman.\n\nWedding Programme — Wednesday\, 27th January 2027\n- Reception of Barat: 8:00 PM\n- Dinner: 9:00 PM\n- Vidaai: 5:00 AM (Taron Ki Chaav Mein)\n\nVenue: Seven Seas Hotel\, 12\, Mangalam Place\, Sector 3\, Rohini\, New Delhi - 110085\n\nContact: Amit Garg (9899196991) | Sumit Garg (9811190119)
+LOCATION:Seven Seas Banquet & Lawn\, B-28\, Lawrence Road Industrial Area\, Near Britannia Chowk\, New Delhi - 110035
+DESCRIPTION:With the blessings of Almighty & our Elders\, we joyfully invite you to celebrate the wedding of Ayushi & Aman.\n\nWedding Programme — Wednesday\, 27th January 2027\n- Reception of Barat: 8:30 PM\n- Dinner: 9:00 PM\n- Vidaai: 5:00 AM (Taron Ki Chaav Mein)\n\nVenue: Seven Seas Banquet & Lawn\, B-28\, Lawrence Road Industrial Area\, Near Britannia Chowk\, New Delhi - 110035\n\nContact: Amit Garg (9899196991) | Sumit Garg (9811190119)
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

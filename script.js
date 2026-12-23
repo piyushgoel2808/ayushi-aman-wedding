@@ -303,9 +303,9 @@
   }
 
   // ------------------------------------------------------------------
-  // 8. LIVE COUNTDOWN (27 Jan 2027, 8:00 PM IST)
+  // 8. LIVE COUNTDOWN (27 Jan 2027, 8:30 PM IST)
   // ------------------------------------------------------------------
-  const targetMs = new Date(CFG.eventStartISO || "2027-01-27T20:00:00+05:30").getTime();
+  const targetMs = new Date(CFG.eventStartISO || "2027-01-27T20:30:00+05:30").getTime();
   const cD = $("#cD");
   const cH = $("#cH");
   const cM = $("#cM");
@@ -342,8 +342,8 @@
   const calTitle = (CFG.calendar && CFG.calendar.title) || "Wedding of Ayushi & Aman";
   const calDetails = (CFG.calendar && CFG.calendar.details) || "Ayushi & Aman Wedding";
   const calLoc = (CFG.venue && CFG.venue.fullText) ||
-    "Seven Seas Hotel, 12, Mangalam Place, Sector 3, Rohini, New Delhi – 110085";
-  const sUTC = toICSDateUTC(CFG.eventStartISO || "2027-01-27T20:00:00+05:30");
+    "Seven Seas Banquet & Lawn, B-28, Lawrence Road Industrial Area, Near Britannia Chowk, New Delhi – 110035";
+  const sUTC = toICSDateUTC(CFG.eventStartISO || "2027-01-27T20:30:00+05:30");
   const eUTC = toICSDateUTC(CFG.eventEndISO || "2027-01-28T05:30:00+05:30");
 
   const vCal = $("#vCal");
