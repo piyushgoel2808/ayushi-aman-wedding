@@ -42,7 +42,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <!-- Luxury Living Ambient Backdrop (inspired by Ayushi & Aman's Ring Ceremony card) -->
@@ -70,9 +70,11 @@
   <!-- Reusable SVG defs & symbols (defined once) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="ogr" x1="0" x2="1">
+      <linearGradient id="ogr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="0">
         <stop offset="0" stop-color="#c8963c" stop-opacity="0" />
-        <stop offset=".5" stop-color="#c8963c" />
+        <stop offset=".32" stop-color="#c8963c" stop-opacity=".75" />
+        <stop offset=".5" stop-color="#a87420" />
+        <stop offset=".68" stop-color="#c8963c" stop-opacity=".75" />
         <stop offset="1" stop-color="#c8963c" stop-opacity="0" />
       </linearGradient>
       <linearGradient id="dflame" x1="0" y1="0" x2="0" y2="1">
@@ -185,12 +187,14 @@
 
         <div class="fam-wrap">
           <article class="fam-card rv">
+            <span class="fam-crest" aria-hidden="true"></span>
             <span class="fam-tag caps">The Bride</span>
             <h3 class="fam-name">AYUSHI</h3>
             <p class="fam-line">
               <b>Daughter of</b>
               Mrs. Rachna Garg &amp; Mr. Amit Garg
             </p>
+            <div class="fam-subrule" aria-hidden="true"><i></i><span></span><i></i></div>
             <p class="fam-line elder">
               <b>Granddaughter of</b>
               Late Mrs. Sushila Rani &amp; Late Mr. Jai Chand Garg
@@ -198,16 +202,18 @@
           </article>
 
           <div class="fam-weds rv" aria-hidden="true">
-            <i></i><span>weds</span><i></i>
+            <i class="l"></i><span>weds</span><i class="r"></i>
           </div>
 
           <article class="fam-card rv">
+            <span class="fam-crest" aria-hidden="true"></span>
             <span class="fam-tag caps">The Groom</span>
             <h3 class="fam-name">AMAN</h3>
             <p class="fam-line">
               <b>Son of</b>
               Mrs. Meena Aggarwal &amp; Mr. Mukesh Aggarwal
             </p>
+            <div class="fam-subrule" aria-hidden="true"><i></i><span></span><i></i></div>
             <p class="fam-line elder">
               <b>Grandson of</b>
               Mrs. Chameli Devi &amp; Mr. Ishwar Chand Mittal
